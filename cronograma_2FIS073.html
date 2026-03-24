@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma — 2FIS073 Física Básica I</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-light: #1a2f45;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f7f3eb;
+    --white: #ffffff;
+    --text: #2c3e50;
+    --muted: #6b7c93;
+    --border: #ddd5c4;
+    --physics: #1a6b5e;
+    --physics-light: #e8f5f2;
+    --exam: #7a1f2e;
+    --exam-light: #fceef0;
+    --holiday: #4a4a4a;
+    --holiday-light: #f0ede8;
+    --review: #2c4a7a;
+    --review-light: #e8eef8;
+    --shadow: 0 4px 20px rgba(13,27,42,0.12);
+    --shadow-card: 0 2px 12px rgba(13,27,42,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+  header::after {
+    content: 'Σ Φ ∇ ∫ Ω';
+    position: absolute;
+    bottom: 10px; right: 30px;
+    font-size: 72px;
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(201,168,76,0.08);
+    letter-spacing: 12px;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 36px;
+    position: relative;
+    z-index: 2;
+  }
+  .discipline-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  h1 span { color: var(--gold); }
+  .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .meta-value {
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* LEGEND */
+  .legend-bar {
+    background: var(--navy-light);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .legend-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 40px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-family: 'JetBrains Mono', monospace;
+    margin-right: 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 60px;
+  }
+
+  /* SUMMARY CARDS */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .summary-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    border-left: 3px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .summary-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .summary-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* BIMESTER SECTION */
+  .bimester-section {
+    margin-bottom: 40px;
+  }
+  .bimester-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .bimester-badge {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .bimester-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .bimester-range {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* TABLE */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .schedule-table thead tr {
+    background: var(--navy);
+  }
+  .schedule-table thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .schedule-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .schedule-table tbody tr:last-child { border-bottom: none; }
+  .schedule-table tbody tr:hover { background: rgba(201,168,76,0.04); }
+  .schedule-table td {
+    padding: 13px 16px;
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+
+  .col-session { width: 60px; }
+  .col-date { width: 140px; }
+  .col-day { width: 90px; }
+  .col-aulas { width: 90px; }
+  .col-content { }
+
+  .session-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .date-main {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 14px;
+  }
+  .date-weekday {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .day-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .day-ter { background: #e8f0fe; color: #2c5cc5; }
+  .day-qui { background: #fce8e6; color: #c2401c; }
+  .aulas-range {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .row-normal td:first-child { border-left: 3px solid transparent; }
+  .row-normal .content-tag { display: none; }
+
+  .row-exam { background: var(--exam-light); }
+  .row-exam td { color: var(--exam); }
+  .row-exam .date-main { color: var(--exam); }
+  .row-exam td:first-child { border-left: 3px solid var(--exam); }
+
+  .row-holiday { background: var(--holiday-light); }
+  .row-holiday td { color: var(--holiday); opacity: 0.7; }
+  .row-holiday td:first-child { border-left: 3px solid #bbb; }
+
+  .row-review { background: var(--review-light); }
+  .row-review td { color: var(--review); }
+  .row-review .date-main { color: var(--review); }
+  .row-review td:first-child { border-left: 3px solid var(--review); }
+
+  .row-intro { background: rgba(201,168,76,0.08); }
+  .row-intro td:first-child { border-left: 3px solid var(--gold); }
+
+  .content-title {
+    font-weight: 600;
+    color: inherit;
+    margin-bottom: 2px;
+    font-size: 13.5px;
+  }
+  .content-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .row-exam .content-sub { color: #a04050; }
+  .row-review .content-sub { color: #4a6090; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .tag-exam { background: var(--exam); color: white; }
+  .tag-list { background: var(--review); color: white; }
+  .tag-holiday { background: #888; color: white; }
+  .tag-intro { background: var(--gold); color: var(--navy); }
+
+  /* TOPICS MAP */
+  .topics-section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+  .topics-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .topic-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .topic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .topic-number {
+    background: var(--navy);
+    color: var(--gold);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .topic-info h3 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .topic-info p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .bimester-tag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold);
+    background: rgba(201,168,76,0.12);
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 12px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .summary-grid { grid-template-columns: repeat(2,1fr); }
+    .topics-grid { grid-template-columns: 1fr; }
+    main { padding: 24px 20px; }
+    .header-inner { padding: 30px 20px; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="discipline-code">CRONOGRAMA SEMESTRAL — 2026.1</div>
+    <h1><span>Física Básica I</span></h1>
+    <div class="subtitle">2FIS073 · Centro de Ciências Exatas · Departamento de Física · UEL</div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Professor</span>
+        <span class="meta-value">Prof. Dr. Tiago Dutra Galvão</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Horário</span>
+        <span class="meta-value">Ter e Qui — manhã (3 aulas)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Início</span>
+        <span class="meta-value">03/03/2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Carga Horária</span>
+        <span class="meta-value">90 horas</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Créditos</span>
+        <span class="meta-value">6 créditos</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="legend-bar">
+  <div class="legend-inner">
+    <span class="legend-label">Legenda:</span>
+    <div class="legend-item"><div class="legend-dot" style="background:#c9a84c"></div> Aula Introdutória</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a6b5e"></div> Aulas de Conteúdo</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2c4a7a"></div> Revisão / Lista</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7a1f2e"></div> Avaliação</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#888"></div> Feriado</div>
+  </div>
+</div>
+
+<main>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-number">30</div>
+      <div class="summary-desc">Sessões de aula ao longo do semestre</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-number">90</div>
+      <div class="summary-desc">Horas-aula totais (3 por sessão)</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-number">8</div>
+      <div class="summary-desc">Unidades temáticas do conteúdo</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-number">2</div>
+      <div class="summary-desc">Avaliações + 2 Listas de Exercícios</div>
+    </div>
+  </div>
+
+  <!-- 1º BIMESTRE -->
+  <div class="bimester-section">
+    <div class="bimester-header">
+      <span class="bimester-badge">1º BIMESTRE</span>
+      <span class="bimester-title">Cinemática, Dinâmica e Energia</span>
+      <span class="bimester-range">03/03 — 14/04/2026 · Unidades 1–4</span>
+    </div>
+
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th class="col-session">#</th>
+          <th class="col-date">Data</th>
+          <th class="col-day">Dia</th>
+          <th class="col-aulas">Aulas</th>
+          <th class="col-content">Conteúdo / Atividade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-intro">
+          <td class="session-num">01</td>
+          <td><div class="date-main">03/03/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">1</td>
+          <td>
+            <div class="content-title">Apresentação da Disciplina</div>
+            <div class="content-sub">Plano de curso, ementa, metodologia, avaliações, bibliografias e calendário. Apresentação do professor.</div>
+            <span class="tag tag-intro">Aula 1</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">02</td>
+          <td><div class="date-main">05/03/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">2–4</td>
+          <td>
+            <div class="content-title">Unidade 1 — Cinemática I</div>
+            <div class="content-sub">Grandezas escalares e vetoriais. Adição de vetores. Componentes. Sistemas de coordenadas.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">03</td>
+          <td><div class="date-main">10/03/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">5–7</td>
+          <td>
+            <div class="content-title">Unidade 1 — Cinemática II</div>
+            <div class="content-sub">Cinemática em uma dimensão: posição, deslocamento, velocidade e aceleração. MRU e MRUV.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">04</td>
+          <td><div class="date-main">12/03/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">8–10</td>
+          <td>
+            <div class="content-title">Unidade 1 — Cinemática III</div>
+            <div class="content-sub">Cinemática no plano (2D). Movimento de projéteis. Movimento circular.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">05</td>
+          <td><div class="date-main">17/03/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">11–13</td>
+          <td>
+            <div class="content-title">Unidade 2 — Movimento Relativo</div>
+            <div class="content-sub">Referenciais inerciais. Transformações de Galileu. Velocidade relativa em 1D e 2D. Composição de movimentos.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">06</td>
+          <td><div class="date-main">19/03/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">14–16</td>
+          <td>
+            <div class="content-title">Unidade 3 — Princípios da Dinâmica I</div>
+            <div class="content-sub">1ª e 2ª Leis de Newton. Conceito de força e massa inercial. Diagramas de corpo livre.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">07</td>
+          <td><div class="date-main">24/03/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">17–19</td>
+          <td>
+            <div class="content-title">Unidade 3 — Princípios da Dinâmica II</div>
+            <div class="content-sub">3ª Lei de Newton. Tipos de forças: normal, tração, atrito estático e cinético. Forças peso e normal.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">08</td>
+          <td><div class="date-main">26/03/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">20–22</td>
+          <td>
+            <div class="content-title">Unidade 3 — Aplicações das Leis de Newton</div>
+            <div class="content-sub">Planos inclinados. Sistemas de blocos e polias. Referenciais não-inerciais. Forças fictícias.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">09</td>
+          <td><div class="date-main">31/03/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">23–25</td>
+          <td>
+            <div class="content-title">Unidade 4 — Trabalho e Energia Cinética</div>
+            <div class="content-sub">Definição de trabalho. Trabalho realizado por força variável. Teorema trabalho-energia cinética. Potência.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">10</td>
+          <td><div class="date-main">02/04/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">26–28</td>
+          <td>
+            <div class="content-title">Unidade 4 — Conservação de Energia</div>
+            <div class="content-sub">Forças conservativas e energia potencial (gravitacional e elástica). Princípio da conservação da energia mecânica.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">11</td>
+          <td><div class="date-main">07/04/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">29–31</td>
+          <td>
+            <div class="content-title">Unidade 4 — Forças Não-Conservativas</div>
+            <div class="content-sub">Energia mecânica com atrito. Balanço energético. Aplicações e resolução de problemas.</div>
+          </td>
+        </tr>
+        <tr class="row-review">
+          <td class="session-num">12</td>
+          <td><div class="date-main">09/04/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">32–34</td>
+          <td>
+            <div class="content-title">Revisão 1º Bimestre + Entrega Lista L1</div>
+            <div class="content-sub">Revisão geral das Unidades 1 a 4. Orientação e correção da Lista de Exercícios 1 (peso 2).</div>
+            <span class="tag tag-list">Lista L1</span>
+          </td>
+        </tr>
+        <tr class="row-exam">
+          <td class="session-num">13</td>
+          <td><div class="date-main">14/04/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">35–37</td>
+          <td>
+            <div class="content-title">Q1 — Primeira Avaliação Teórica</div>
+            <div class="content-sub">Questionário avaliativo cobrindo as Unidades 1–4 (Cinemática, Movimento Relativo, Dinâmica, Energia). Peso 8.</div>
+            <span class="tag tag-exam">Avaliação Q1</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2º BIMESTRE -->
+  <div class="bimester-section">
+    <div class="bimester-header">
+      <span class="bimester-badge">2º BIMESTRE</span>
+      <span class="bimester-title">Momento Linear, Rotação, Ondas e Termodinâmica</span>
+      <span class="bimester-range">16/04 — 18/06/2026 · Unidades 5–8</span>
+    </div>
+
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th class="col-session">#</th>
+          <th class="col-date">Data</th>
+          <th class="col-day">Dia</th>
+          <th class="col-aulas">Aulas</th>
+          <th class="col-content">Conteúdo / Atividade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="session-num">14</td>
+          <td><div class="date-main">16/04/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">38–40</td>
+          <td>
+            <div class="content-title">Unidade 5 — Momento Linear e Centro de Massa</div>
+            <div class="content-sub">Centro de massa de sistemas de partículas e corpos rígidos. Momentum linear. 2ª Lei na forma vetorial.</div>
+          </td>
+        </tr>
+        <tr class="row-holiday">
+          <td class="session-num">—</td>
+          <td><div class="date-main">21/04/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">—</td>
+          <td>
+            <div class="content-title">🇧🇷 Feriado Nacional — Tiradentes</div>
+            <div class="content-sub">Sem aula.</div>
+            <span class="tag tag-holiday">Feriado</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">15</td>
+          <td><div class="date-main">23/04/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">41–43</td>
+          <td>
+            <div class="content-title">Unidade 5 — Conservação do Momento Linear</div>
+            <div class="content-sub">Princípio da conservação. Sistemas com massa variável. Colisões elásticas e inelásticas em 1D e 2D.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">16</td>
+          <td><div class="date-main">28/04/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">44–46</td>
+          <td>
+            <div class="content-title">Unidade 6 — Cinemática da Rotação</div>
+            <div class="content-sub">Ângulo, velocidade angular e aceleração angular. Equações cinemáticas da rotação. Relação com cinemática linear.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">17</td>
+          <td><div class="date-main">30/04/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">47–49</td>
+          <td>
+            <div class="content-title">Unidade 6 — Energia Cinética de Rotação e Momento de Inércia</div>
+            <div class="content-sub">Energia cinética rotacional. Cálculo do momento de inércia. Teorema dos eixos paralelos. Corpos rígidos.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">18</td>
+          <td><div class="date-main">05/05/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">50–52</td>
+          <td>
+            <div class="content-title">Unidade 6 — Torque e Momento Angular</div>
+            <div class="content-sub">Produto vetorial. Torque. Momento angular de partícula e corpo rígido. 2ª Lei de Newton para rotação.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">19</td>
+          <td><div class="date-main">07/05/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">53–55</td>
+          <td>
+            <div class="content-title">Unidade 6 — Conservação do Momento Angular</div>
+            <div class="content-sub">Princípio da conservação do momento angular. Precessão. Rolamento sem deslizamento. Aplicações.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">20</td>
+          <td><div class="date-main">12/05/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">56–58</td>
+          <td>
+            <div class="content-title">Unidade 7 — Oscilações I (MHS)</div>
+            <div class="content-sub">Causas da oscilação. Movimento Harmônico Simples: amplitude, período, frequência, frequência angular. Equação do movimento.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">21</td>
+          <td><div class="date-main">14/05/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">59–61</td>
+          <td>
+            <div class="content-title">Unidade 7 — Oscilações II</div>
+            <div class="content-sub">Energia no MHS. Pêndulo simples e pêndulo físico. Oscilações amortecidas e forçadas. Ressonância.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">22</td>
+          <td><div class="date-main">19/05/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">62–64</td>
+          <td>
+            <div class="content-title">Unidade 7 — Ondas Mecânicas I</div>
+            <div class="content-sub">Natureza das ondas. Ondas transversais e longitudinais. Função de onda. Velocidade de propagação. Comprimento de onda.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">23</td>
+          <td><div class="date-main">21/05/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">65–67</td>
+          <td>
+            <div class="content-title">Unidade 7 — Ondas Mecânicas II</div>
+            <div class="content-sub">Velocidade em corda. Energia e potência. Interferência. Princípio da superposição. Ondas estacionárias.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">24</td>
+          <td><div class="date-main">26/05/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">68–70</td>
+          <td>
+            <div class="content-title">Unidade 8 — Temperatura, Calor e Lei Zero</div>
+            <div class="content-sub">Conceito de temperatura. Lei Zero da Termodinâmica. Escalas termométricas. Dilatação térmica. Calor e transferência de calor.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">25</td>
+          <td><div class="date-main">28/05/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">71–73</td>
+          <td>
+            <div class="content-title">Unidade 8 — Primeira Lei da Termodinâmica</div>
+            <div class="content-sub">Trabalho em processos termodinâmicos. Energia interna. 1ª Lei. Processos: isotérmico, isocórico, isobárico, adiabático.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">26</td>
+          <td><div class="date-main">02/06/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">74–76</td>
+          <td>
+            <div class="content-title">Unidade 8 — Segunda Lei da Termodinâmica</div>
+            <div class="content-sub">Sentido de processos. Máquinas térmicas e eficiência. Refrigeradores. Ciclo de Carnot. Diagrama de fluxo de energia.</div>
+          </td>
+        </tr>
+        <tr class="row-holiday">
+          <td class="session-num">—</td>
+          <td><div class="date-main">04/06/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">—</td>
+          <td>
+            <div class="content-title">✝ Feriado Nacional — Corpus Christi</div>
+            <div class="content-sub">Sem aula.</div>
+            <span class="tag tag-holiday">Feriado</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">27</td>
+          <td><div class="date-main">09/06/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">77–79</td>
+          <td>
+            <div class="content-title">Unidade 8 — Entropia</div>
+            <div class="content-sub">Definição de entropia. Variação de entropia em processos reversíveis e irreversíveis. Interpretação estatística.</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="session-num">28</td>
+          <td><div class="date-main">11/06/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">80–82</td>
+          <td>
+            <div class="content-title">Aplicações e Resolução de Problemas — Termodinâmica</div>
+            <div class="content-sub">Exercícios integrativos. Problemas envolvendo ciclos termodinâmicos, entropia e máquinas térmicas.</div>
+          </td>
+        </tr>
+        <tr class="row-review">
+          <td class="session-num">29</td>
+          <td><div class="date-main">16/06/2026</div><div class="date-weekday">Terça-feira</div></td>
+          <td><span class="day-badge day-ter">Ter</span></td>
+          <td class="aulas-range">83–87</td>
+          <td>
+            <div class="content-title">Revisão 2º Bimestre + Entrega Lista L2</div>
+            <div class="content-sub">Revisão geral das Unidades 5 a 8. Orientação e correção da Lista de Exercícios 2 (peso 2).</div>
+            <span class="tag tag-list">Lista L2</span>
+          </td>
+        </tr>
+        <tr class="row-exam">
+          <td class="session-num">30</td>
+          <td><div class="date-main">18/06/2026</div><div class="date-weekday">Quinta-feira</div></td>
+          <td><span class="day-badge day-qui">Qui</span></td>
+          <td class="aulas-range">88–90</td>
+          <td>
+            <div class="content-title">Q2 — Segunda Avaliação Teórica</div>
+            <div class="content-sub">Questionário avaliativo cobrindo as Unidades 5–8 (Momento Angular, Rotação, Ondas, Oscilações, Termodinâmica). Peso 8.</div>
+            <span class="tag tag-exam">Avaliação Q2</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EXAME FINAL -->
+  <div style="background:var(--white); border-radius:12px; padding:20px 24px; box-shadow:var(--shadow-card); border-left: 4px solid var(--exam); margin-bottom: 40px;">
+    <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--exam); margin-bottom:6px;">EXAME FINAL (se aplicável)</div>
+    <p style="font-size:13.5px; color:var(--text); line-height:1.6;">O Exame Final será aplicado para alunos com média ≥ 3,0 e &lt; 6,0 com frequência ≥ 75%, em data a ser divulgada. <strong>Data prevista: semana de 23–25/06/2026.</strong> Após o Exame Final, a média aritmética (Média Parcial + Nota EF) / 2 ≥ 6,0 implica aprovação.</p>
+  </div>
+
+  <!-- CONTENT MAP -->
+  <div class="topics-section">
+    <h2>Mapa de Conteúdos Programáticos</h2>
+    <div class="topics-grid">
+      <div class="topic-card">
+        <div class="topic-number">1</div>
+        <div class="topic-info">
+          <h3>Cinemática</h3>
+          <p>Vetores e escalares; cinemática em 1D e 2D; movimento de projéteis; movimento circular.</p>
+          <span class="bimester-tag">1º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">2</div>
+        <div class="topic-info">
+          <h3>Movimento Relativo</h3>
+          <p>Referenciais inerciais e não-inerciais; transformações de Galileu; velocidade relativa em 1D e 2D.</p>
+          <span class="bimester-tag">1º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">3</div>
+        <div class="topic-info">
+          <h3>Princípios da Dinâmica</h3>
+          <p>Leis de Newton; forças: normal, atrito, tração; diagramas de corpo livre; aplicações em sistemas.</p>
+          <span class="bimester-tag">1º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">4</div>
+        <div class="topic-info">
+          <h3>Conservação de Energia</h3>
+          <p>Trabalho e energia cinética; forças conservativas; energia potencial; conservação da energia mecânica; potência.</p>
+          <span class="bimester-tag">1º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">5</div>
+        <div class="topic-info">
+          <h3>Conservação do Momento Linear</h3>
+          <p>Centro de massa; momento linear; conservação; sistemas com massa variável; colisões.</p>
+          <span class="bimester-tag">2º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">6</div>
+        <div class="topic-info">
+          <h3>Cinemática e Dinâmica da Rotação</h3>
+          <p>Cinemática rotacional; energia cinética de rotação; momento de inércia; torque; momento angular; conservação.</p>
+          <span class="bimester-tag">2º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">7</div>
+        <div class="topic-info">
+          <h3>Ondas e Oscilações</h3>
+          <p>MHS; pêndulo simples; ondas mecânicas; função de onda; interferência; ondas em cordas; ondas estacionárias.</p>
+          <span class="bimester-tag">2º Bimestre</span>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-number">8</div>
+        <div class="topic-info">
+          <h3>Leis da Termodinâmica</h3>
+          <p>Lei zero; calor; 1ª Lei; processos termodinâmicos; 2ª Lei; máquinas térmicas; Ciclo de Carnot; entropia.</p>
+          <span class="bimester-tag">2º Bimestre</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>2FIS073 — Física Básica I</strong> · Semestre 2026.1 · <span>Prof. Dr. Tiago Dutra Galvão</span><br>
+  Departamento de Física · Centro de Ciências Exatas · UEL · Londrina, PR
+</footer>
+
+</body>
+</html>

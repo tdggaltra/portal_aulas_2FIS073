@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Curso — 2FIS073 Física Básica I</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #152436;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --cream: #f8f5ee;
+    --white: #ffffff;
+    --text: #1e2d3d;
+    --muted: #64748b;
+    --border: #e2d9cc;
+    --shadow: 0 4px 24px rgba(13,27,42,0.10);
+    --shadow-sm: 0 2px 10px rgba(13,27,42,0.07);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    background: var(--navy);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 50% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 80% 20%, rgba(26,59,99,0.8) 0%, transparent 60%);
+  }
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+  .institution-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 8px 20px;
+    border-radius: 24px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .cover-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .cover h1 em {
+    color: var(--gold);
+    font-style: normal;
+  }
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 48px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .cover-meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+  }
+  .cover-meta-value {
+    font-size: 15px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+  }
+  .cover-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    z-index: 2;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* SECTION */
+  section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* INFO CARD */
+  .info-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .info-item {}
+  .info-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .info-value {
+    font-size: 15px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .info-value.large {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+  }
+
+  /* EMENTA */
+  .ementa-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .ementa-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .ementa-box p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CONTENT UNITS */
+  .units-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .unit-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 20px;
+    align-items: start;
+    border-right: 3px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .unit-card:hover {
+    border-right-color: var(--gold);
+    box-shadow: var(--shadow);
+  }
+  .unit-card.bim1 { border-left: 4px solid #1a6b5e; }
+  .unit-card.bim2 { border-left: 4px solid #2c4a7a; }
+  .unit-num-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .bim1 .unit-num-circle { background: #e8f5f2; color: #1a6b5e; }
+  .bim2 .unit-num-circle { background: #e8eef8; color: #2c4a7a; }
+  .unit-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .unit-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .unit-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .bim1 .unit-tag { background: #e8f5f2; color: #1a6b5e; }
+  .bim2 .unit-tag { background: #e8eef8; color: #2c4a7a; }
+
+  /* METHODOLOGY */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .method-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .method-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .method-title {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .method-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* EVALUATION */
+  .eval-main {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+  .eval-formula {
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 10px;
+    padding: 20px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    text-align: center;
+    margin: 24px 0;
+    letter-spacing: 1px;
+  }
+  .eval-formula small {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+  .eval-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .eval-item {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+  .eval-item-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .eval-item-weight {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .eval-item-desc {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .criteria-box {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--gold);
+  }
+  .criteria-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .criteria-row:last-child { margin-bottom: 0; }
+  .criteria-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* BIBLIOGRAPHY */
+  .biblio-section {
+    margin-bottom: 28px;
+  }
+  .biblio-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .biblio-entry {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    border-left: 3px solid var(--navy);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .biblio-entry.complementar {
+    border-left-color: var(--muted);
+  }
+  .biblio-entry strong {
+    color: var(--navy);
+  }
+  .biblio-entry em {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  .doc-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    padding: 28px 40px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .doc-footer span { color: var(--gold); }
+  .doc-footer strong { color: white; }
+
+  @media (max-width: 680px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .eval-items { grid-template-columns: 1fr 1fr; }
+    .method-grid { grid-template-columns: 1fr; }
+    .page { padding: 32px 20px; }
+    .cover h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="institution-badge">Universidade Estadual de Londrina · UEL</div>
+    <div class="cover-eyebrow">Plano de Curso · Semestre 2026.1</div>
+    <h1><em>Física</em> Básica I</h1>
+    <div class="cover-sub">2FIS073 · Departamento de Física · Centro de Ciências Exatas</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Professor</span>
+        <span class="cover-meta-value">Prof. Dr. Tiago Dutra Galvão</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Início das Aulas</span>
+        <span class="cover-meta-value">03 de março de 2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Carga Horária</span>
+        <span class="cover-meta-value">90 horas · 6 créditos</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Horário</span>
+        <span class="cover-meta-value">Terças e Quintas — manhã</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-scroll">▼ &nbsp; rolar para o plano</div>
+</div>
+
+<div class="page">
+
+  <!-- 1. IDENTIFICAÇÃO -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2 class="section-title">Identificação da Disciplina</h2>
+    </div>
+    <div class="info-card">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Código / Nome</div>
+          <div class="info-value large">2FIS073</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:2px;">Física Básica I</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Centro / Departamento</div>
+          <div class="info-value">Centro de Ciências Exatas</div>
+          <div style="font-size:13px; color:var(--muted);">Depto. de Física</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Carga Horária</div>
+          <div class="info-value large">90h</div>
+          <div style="font-size:13px; color:var(--muted);">Teórica · 6 créditos</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Professor Responsável</div>
+          <div class="info-value">Prof. Dr. Tiago Dutra Galvão</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Semestre / Turma</div>
+          <div class="info-value">2026.1 · Turma 1000</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Horário das Aulas</div>
+          <div class="info-value">Ter e Qui · manhã (3 aulas)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Início / Fim</div>
+          <div class="info-value">03/03 — 18/06/2026</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Plataforma Complementar</div>
+          <div class="info-value">Google Classroom</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Ano Letivo</div>
+          <div class="info-value large">2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EMENTA -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2 class="section-title">Ementa</h2>
+    </div>
+    <div class="ementa-box">
+      <p>Movimento Relativo. Leis de Newton e suas aplicações. Trabalho e Energia. Forças conservativas e energia potencial. Conservação da Energia. Dinâmica de um Sistema de Partículas. Dinâmica de um Corpo Rígido. Torque e Momento Angular. Oscilações. Ondas. Leis da Termodinâmica.</p>
+    </div>
+  </section>
+
+  <!-- 3. CONTEÚDO PROGRAMÁTICO -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2 class="section-title">Conteúdo Programático</h2>
+    </div>
+    <div style="margin-bottom:12px; font-size:13px; color:var(--muted);">
+      O conteúdo está dividido em 8 unidades distribuídas em dois bimestres.
+    </div>
+    <div class="units-grid">
+
+      <!-- BIM1 -->
+      <div class="unit-card bim1">
+        <div class="unit-num-circle">1</div>
+        <div>
+          <div class="unit-title">Cinemática</div>
+          <div class="unit-sub">Grandezas escalares e vetoriais; Adição de vetores e componentes; Cinemática em uma dimensão: posição, deslocamento, velocidade e aceleração; MRU e MRUV; Cinemática no plano (2D); Movimento de projéteis; Movimento circular.</div>
+          <span class="unit-tag">1º BIMESTRE · Unidade 1</span>
+        </div>
+      </div>
+      <div class="unit-card bim1">
+        <div class="unit-num-circle">2</div>
+        <div>
+          <div class="unit-title">Movimento Relativo</div>
+          <div class="unit-sub">Referenciais inerciais e não-inerciais. Transformações de Galileu. Velocidade relativa em uma dimensão e no plano. Composição de movimentos.</div>
+          <span class="unit-tag">1º BIMESTRE · Unidade 2</span>
+        </div>
+      </div>
+      <div class="unit-card bim1">
+        <div class="unit-num-circle">3</div>
+        <div>
+          <div class="unit-title">Os Princípios da Dinâmica</div>
+          <div class="unit-sub">1ª, 2ª e 3ª Leis de Newton. Conceito de força e massa inercial. Forças: normal, tração, atrito estático e cinético. Diagramas de corpo livre. Referenciais inerciais e não-inerciais. Planos inclinados. Sistemas de blocos e polias. Forças fictícias.</div>
+          <span class="unit-tag">1º BIMESTRE · Unidade 3</span>
+        </div>
+      </div>
+      <div class="unit-card bim1">
+        <div class="unit-num-circle">4</div>
+        <div>
+          <div class="unit-title">Conservação de Energia</div>
+          <div class="unit-sub">Trabalho e energia cinética. Trabalho por força variável. Teorema trabalho-energia. Forças conservativas e energia potencial gravitacional e elástica. Conservação da energia mecânica. Forças não-conservativas. Potência.</div>
+          <span class="unit-tag">1º BIMESTRE · Unidade 4</span>
+        </div>
+      </div>
+
+      <!-- BIM2 -->
+      <div class="unit-card bim2">
+        <div class="unit-num-circle">5</div>
+        <div>
+          <div class="unit-title">Conservação do Momento Linear</div>
+          <div class="unit-sub">Centro de massa de sistemas de partículas e corpos rígidos. Momento linear. Conservação do momento linear. Sistemas com massa variável. Colisões elásticas e inelásticas em 1D e 2D.</div>
+          <span class="unit-tag">2º BIMESTRE · Unidade 5</span>
+        </div>
+      </div>
+      <div class="unit-card bim2">
+        <div class="unit-num-circle">6</div>
+        <div>
+          <div class="unit-title">Cinemática e Dinâmica da Rotação dos Corpos Rígidos</div>
+          <div class="unit-sub">Cinemática da rotação; ângulo, velocidade e aceleração angular; Energia cinética de rotação; Momento de inércia; Teorema dos eixos paralelos; Produto vetorial; Torque; Momento angular de partícula e corpo rígido; 2ª Lei para rotação; Conservação do momento angular; Precessão; Rolamento sem deslizamento.</div>
+          <span class="unit-tag">2º BIMESTRE · Unidade 6</span>
+        </div>
+      </div>
+      <div class="unit-card bim2">
+        <div class="unit-num-circle">7</div>
+        <div>
+          <div class="unit-title">Ondas e Oscilações</div>
+          <div class="unit-sub">Causas da oscilação: período, frequência, frequência angular; Movimento Harmônico Simples (MHS); Relação com movimento circular; Pêndulo simples e físico; Oscilações amortecidas e ressonância; Ondas mecânicas transversais e longitudinais; Descrição matemática das ondas; Velocidade em cordas; Interferência; Princípio da superposição; Ondas estacionárias.</div>
+          <span class="unit-tag">2º BIMESTRE · Unidade 7</span>
+        </div>
+      </div>
+      <div class="unit-card bim2">
+        <div class="unit-num-circle">8</div>
+        <div>
+          <div class="unit-title">Leis da Termodinâmica</div>
+          <div class="unit-sub">Temperatura e calor; Lei Zero da Termodinâmica; Escalas termométricas; Dilatação térmica; Quantidade de calor; Trabalho em variações de volume; Energia interna; 1ª Lei da Termodinâmica; Processos isotérmico, isobárico, isocórico e adiabático; Sentido de processos; Máquinas térmicas; Eficiência; Ciclo de Carnot; Refrigeradores; 2ª Lei da Termodinâmica; Entropia.</div>
+          <span class="unit-tag">2º BIMESTRE · Unidade 8</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. METODOLOGIA -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2 class="section-title">Procedimentos de Ensino</h2>
+    </div>
+    <div class="info-card" style="margin-bottom:20px;">
+      <p style="font-size:14.5px; line-height:1.75; color:var(--text);">
+        Os conteúdos serão apresentados por meio de atividades <strong>presenciais</strong>, <strong>não presenciais</strong> e da plataforma <strong>Google Classroom</strong>, onde serão disponibilizadas as instruções e material complementar necessários para o acompanhamento da disciplina. As atividades serão desenvolvidas com ênfase nos aspectos conceituais, nas técnicas matemáticas e em aplicações práticas essenciais para o pleno domínio do conteúdo.
+      </p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-icon">🏛️</div>
+        <div class="method-title">Atividades Presenciais</div>
+        <div class="method-text">Aulas expositivas e dialogadas com resolução de exercícios em sala. Orientação, discussão de conteúdos e esclarecimento de dúvidas dos discentes.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">📚</div>
+        <div class="method-title">Atividades Não Presenciais</div>
+        <div class="method-text">Estudo dirigido de capítulos dos livros da Bibliografia Básica ou material complementar. Resolução das Listas de Exercícios.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">💻</div>
+        <div class="method-title">Google Classroom</div>
+        <div class="method-text">Plataforma de suporte às aulas. Disponibilização de notas de aula, listas, materiais interativos, avisos e comunicação com a turma.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">⚛️</div>
+        <div class="method-title">Materiais Interativos</div>
+        <div class="method-text">Simulações computacionais e applets de Física para visualização de conceitos. Recursos visuais e animações para apoio à compreensão.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AVALIAÇÃO -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2 class="section-title">Formas e Critérios de Avaliação</h2>
+    </div>
+    <div class="eval-main">
+      <p style="font-size:14.5px; color:var(--text); margin-bottom:16px;">As avaliações serão <strong>individuais</strong>, compostas por 2 Listas de Exercícios e 2 Avaliações Teóricas (Questionários).</p>
+
+      <div class="eval-items">
+        <div class="eval-item">
+          <div class="eval-item-title">L1</div>
+          <div class="eval-item-weight">Peso 2</div>
+          <div class="eval-item-desc">Lista de Exercícios 1<br>1º Bimestre</div>
+        </div>
+        <div class="eval-item">
+          <div class="eval-item-title">L2</div>
+          <div class="eval-item-weight">Peso 2</div>
+          <div class="eval-item-desc">Lista de Exercícios 2<br>2º Bimestre</div>
+        </div>
+        <div class="eval-item" style="background:#fce8e0;">
+          <div class="eval-item-title" style="color:#8b2012;">Q1</div>
+          <div class="eval-item-weight">Peso 8</div>
+          <div class="eval-item-desc">Questionário 1<br>14/04/2026</div>
+        </div>
+        <div class="eval-item" style="background:#fce8e0;">
+          <div class="eval-item-title" style="color:#8b2012;">Q2</div>
+          <div class="eval-item-weight">Peso 8</div>
+          <div class="eval-item-desc">Questionário 2<br>18/06/2026</div>
+        </div>
+      </div>
+
+      <div class="eval-formula">
+        Média Final = (L1×2 + L2×2 + Q1×8 + Q2×8) / 20
+        <small>Ponderação das avaliações ao longo do semestre</small>
+      </div>
+
+      <div class="criteria-box">
+        <div class="criteria-row">
+          <div class="criteria-dot"></div>
+          <span><strong>Aprovação direta:</strong> Média Final ≥ 6,0 <em>e</em> Frequência ≥ 75%</span>
+        </div>
+        <div class="criteria-row">
+          <div class="criteria-dot"></div>
+          <span><strong>Direito a Exame Final:</strong> Média Final ≥ 3,0 e &lt; 6,0 <em>e</em> Frequência ≥ 75%</span>
+        </div>
+        <div class="criteria-row">
+          <div class="criteria-dot"></div>
+          <span><strong>Após Exame Final:</strong> Aprovado se (Média Parcial + Nota EF) / 2 ≥ 6,0</span>
+        </div>
+        <div class="criteria-row">
+          <div class="criteria-dot"></div>
+          <span><strong>Reprovado por frequência:</strong> Frequência &lt; 75%, independente das notas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CRONOGRAMA RESUMIDO -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2 class="section-title">Cronograma Bimestral</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="info-card">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; color:#1a6b5e; margin-bottom:14px; text-transform:uppercase;">1º Bimestre · Mar–Abr 2026</div>
+        <div style="font-size:14px; line-height:1.9; color:var(--text);">
+          <div>📅 <strong>03/03</strong> Apresentação da Disciplina</div>
+          <div>📖 Unidades 1 a 4 (Cinemática → Energia)</div>
+          <div>📝 <strong>09/04</strong> Revisão + Lista L1</div>
+          <div>📋 <strong>14/04</strong> Q1 — Primeira Avaliação</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; color:#2c4a7a; margin-bottom:14px; text-transform:uppercase;">2º Bimestre · Abr–Jun 2026</div>
+        <div style="font-size:14px; line-height:1.9; color:var(--text);">
+          <div>📖 Unidades 5 a 8 (Momento → Termodinâmica)</div>
+          <div>⚠️ <strong>21/04</strong> Feriado — Tiradentes</div>
+          <div>⚠️ <strong>04/06</strong> Feriado — Corpus Christi</div>
+          <div>📝 <strong>16/06</strong> Revisão + Lista L2</div>
+          <div>📋 <strong>18/06</strong> Q2 — Segunda Avaliação</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BIBLIOGRAFIA -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2 class="section-title">Bibliografia</h2>
+    </div>
+
+    <div class="biblio-section">
+      <div class="biblio-subtitle">Bibliografia Básica</div>
+
+      <div class="biblio-entry">
+        <strong>HALLIDAY, D.; RESNICK, R.; WALKER, J.</strong> <em>Fundamentos de Física 1 — Mecânica.</em> Livros Técnicos Científicos Editora S.A., RJ, 4ª, 5ª, 6ª edições ou mais recentes, 1996–2001.
+      </div>
+      <div class="biblio-entry">
+        <strong>HALLIDAY, D.; RESNICK, R.; WALKER, J.</strong> <em>Fundamentos de Física 2 — Gravitação, Ondas e Termodinâmica.</em> Livros Técnicos Científicos Editora S.A., RJ, 4ª, 5ª, 6ª edições ou mais recentes.
+      </div>
+      <div class="biblio-entry">
+        <strong>NUSSENZVEIG, H. M.</strong> <em>Curso de Física Básica — Volume 1: Mecânica.</em> Editora Edgard Blücher Ltda, SP, 2ª edição, 1981 ou mais recente.
+      </div>
+      <div class="biblio-entry">
+        <strong>PÁDUA, A.B.; PÁDUA, C. G.</strong> <em>Mecânica: uma coletânea de problemas.</em> Midiograf, Londrina, PR, 2003.
+      </div>
+    </div>
+
+    <div class="biblio-section">
+      <div class="biblio-subtitle">Bibliografia Complementar</div>
+      <div class="biblio-entry complementar">
+        <strong>TIPLER, P. A.</strong> <em>Física Volume 1 — Mecânica, Oscilações e Ondas, Termodinâmica.</em> Livros Técnicos e Científicos S.A., RJ, 4ª edição, 2000.
+      </div>
+      <div class="biblio-entry complementar">
+        <strong>YOUNG, H. D.; FREEDMAN, R. A.</strong> <em>Sears e Zemansky — Física I: Mecânica.</em> Pearson–Addison Wesley, SP, 10ª edição, 2004.
+      </div>
+      <div class="biblio-entry complementar">
+        <strong>YOUNG, H. D.; FREEDMAN, R. A.</strong> <em>Sears e Zemansky — Física II: Termodinâmica e Ondas.</em> Pearson–Addison Wesley, SP, 10ª edição, 2004.
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<div class="doc-footer">
+  <strong>2FIS073 — Física Básica I</strong> · Plano de Curso · Semestre <span>2026.1</span><br>
+  <span>Prof. Dr. Tiago Dutra Galvão</span> · Departamento de Física · Centro de Ciências Exatas · UEL — Londrina, PR<br>
+  <em style="font-size:11px; color:rgba(255,255,255,0.3);">Baseado no Programa de Atividade Acadêmica aprovado pelo Colegiado</em>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aula 06 — Leis de Newton I e II · 2FIS073</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{
+  --navy:#0d1b2a;--navy2:#152436;--gold:#c9a84c;--gold2:#f0d98a;
+  --teal:#1a6b5e;--teal-l:#e8f5f2;--blue:#2c4a7a;--blue-l:#e8eef8;
+  --red:#8b2012;--red-l:#fceaec;
+  --cream:#f8f5ee;--white:#fff;--text:#1e2d3d;--muted:#64748b;--border:#e2d9cc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:var(--text);font-size:12.5px;}
+.presentation{max-width:960px;margin:30px auto 110px;padding:0 16px;}
+.slide{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;position:relative;}
+.slide.active{display:flex;animation:sIn .3s ease;}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh{background:var(--navy);padding:9px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.07);}
+.sh-l{display:flex;align-items:center;gap:10px;}
+.snum{background:var(--gold);color:var(--navy);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:1px;}
+.stitle{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:600;}
+.sdiscip{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:rgba(255,255,255,.22);}
+.sb{flex:1;overflow:hidden;padding:10px 22px 8px;display:flex;flex-direction:column;gap:7px;}
+.sb.cream{background:var(--cream);}
+.sb.white{background:#fff;}
+.sb.navy{background:var(--navy2);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1;min-height:0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.col{display:flex;flex-direction:column;gap:6px;min-height:0;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;flex-shrink:0;}
+.body-text{font-size:12.5px;line-height:1.62;}
+.card{background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 6px rgba(13,27,42,.07);flex-shrink:0;}
+.card.teal-l{background:var(--teal-l);}
+.card.blue-l{background:var(--blue-l);}
+.card.red-l{background:var(--red-l);}
+.card.accent{border-left:3px solid var(--gold);}
+.card.outline{border:1.5px solid var(--border);box-shadow:none;}
+.card.dark{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);}
+.fbox{background:var(--navy);color:var(--gold2);border-radius:8px;padding:7px 14px;text-align:center;flex-shrink:0;}
+.fbox .fl{font-size:9px;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;margin-top:3px;text-transform:uppercase;display:block;}
+.fbox.sm{padding:5px 12px;font-size:12px;}
+.fbox.big{padding:9px 16px;font-size:15px;}
+.dbox{position:relative;height:130px;border-radius:8px;background:#fff;overflow:hidden;flex-shrink:0;}
+.dbox.cream{background:var(--cream);}
+.dbox svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.ml{position:absolute;font-size:11.5px;line-height:1;pointer-events:none;color:var(--text);}
+.ptable{width:100%;border-collapse:collapse;font-size:11.5px;}
+.ptable th{background:var(--navy);color:rgba(255,255,255,.72);padding:7px 11px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;}
+.ptable td{padding:6px 11px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.55;}
+.ptable tr:last-child td{border:none;}
+.ptable tr:nth-child(even) td{background:rgba(13,27,42,.025);}
+.tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.8px;padding:2px 7px;border-radius:3px;text-transform:uppercase;}
+.tag.t{background:var(--teal);color:#fff;}
+.tag.b{background:var(--blue);color:#fff;}
+.tag.g{background:rgba(201,168,76,.18);color:#7a5e20;}
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(13,27,42,.93);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.35);border-radius:40px;padding:8px 16px;z-index:1000;}
+.btn{background:none;border:none;color:rgba(255,255,255,.65);cursor:pointer;font-size:20px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.btn:hover{background:rgba(201,168,76,.2);color:var(--gold);}
+.btn:disabled{opacity:.3;cursor:default;}
+.s-counter{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);min-width:48px;text-align:center;}
+.s-counter .cur{color:var(--gold);font-size:15px;}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s;}
+.dot.active{background:var(--gold);transform:scale(1.5);}
+#s1{background:var(--navy);align-items:center;justify-content:center;text-align:center;}
+#s1 .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.05)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.05)1px,transparent 1px);background-size:48px 48px;}
+#s1 .glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(44,74,122,.3),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);}
+#s1 .cc{position:relative;z-index:2;padding:28px;}
+#s1 .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+#s1 h1{font-family:'Playfair Display',serif;font-size:52px;color:#fff;line-height:1.07;margin-bottom:8px;}
+#s1 h1 em{color:var(--gold);font-style:normal;}
+#s1 .ref{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);margin-bottom:26px;letter-spacing:2px;}
+#s1 .bar{width:36px;height:2px;background:var(--gold);margin:0 auto 24px;}
+#s1 .meta{display:flex;gap:32px;justify-content:center;}
+#s1 .mi .lb{font-size:8.5px;letter-spacing:2px;color:var(--gold);font-family:'JetBrains Mono',monospace;text-transform:uppercase;display:block;margin-bottom:2px;}
+#s1 .mi .vl{font-size:12.5px;color:rgba(255,255,255,.8);font-weight:600;}
+#s1 .stag{position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.16);}
+#send{background:var(--navy);align-items:center;justify-content:center;flex-direction:column;}
+#send .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04)1px,transparent 1px);background-size:56px 56px;}
+#send .cc{position:relative;z-index:2;text-align:center;padding:28px 48px;}
+#send .big{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);margin-bottom:7px;}
+#send .sub{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:24px;}
+#send .boxes{display:flex;gap:12px;justify-content:center;margin-bottom:20px;}
+#send .box{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:9px;padding:12px 16px;font-size:12px;color:rgba(255,255,255,.7);text-align:left;min-width:170px;}
+#send .box strong{color:var(--gold);display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+#send .foot{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.14);letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="presentation">
+
+<!-- S1 CAPA -->
+<div class="slide active" id="s1">
+  <div class="bgrid"></div><div class="glow"></div>
+  <div class="stag">2FIS073 · AULA 06 · 19.03.2026</div>
+  <div class="cc">
+    <div class="ey">Unidade 3 — Os Princípios da Dinâmica &nbsp;·&nbsp; Cap. 5 Halliday</div>
+    <h1>1ª e 2ª Leis<br>de <em>Newton</em></h1>
+    <div class="ref">FÍSICA BÁSICA I &nbsp;·&nbsp; 2FIS073 &nbsp;·&nbsp; 2026.1</div>
+    <div class="bar"></div>
+    <div class="meta">
+      <div class="mi"><span class="lb">Aula</span><span class="vl">06 — 19/03/2026</span></div>
+      <div class="mi"><span class="lb">Referência</span><span class="vl">Halliday Vol. 1, Cap. 5</span></div>
+      <div class="mi"><span class="lb">Professor</span><span class="vl">Prof. Dr. Tiago Dutra Galvão</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 DA CINEMÁTICA À DINÂMICA -->
+<div class="slide" id="s2">
+  <div class="sh"><div class="sh-l"><span class="snum">02</span><span class="stitle">Da Cinemática à Dinâmica — O Papel das Forças</span></div><span class="sdiscip">Halliday §5.1</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">A Pergunta da Dinâmica</div>
+        <div class="card teal-l body-text">
+          A cinemática <em>descreve</em> o movimento: $x(t)$, $v(t)$, $a(t)$. A dinâmica pergunta: <strong>por que</strong> a aceleração ocorre? Qual é a sua <em>causa</em>?
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Força:</strong> interação entre dois objetos que pode alterar o estado de movimento de um deles. Força é uma grandeza vetorial: tem módulo, direção e sentido. Unidade SI: <strong>newton (N)</strong>.
+        </div>
+        <div class="card accent body-text">
+          <strong>Forças são causadas por agentes:</strong> gravidade (Terra), contato (parede), tração (corda), mola…<br>
+          Toda força tem um <em>agente</em> identificável e age sobre um <em>objeto-alvo</em>.
+        </div>
+        <div class="card body-text">
+          <strong>Princípio da superposição:</strong> a força resultante (líquida) sobre um objeto é a soma vetorial de todas as forças individuais:<br>
+          $\vec{F}_{net} = \sum_i \vec{F}_i$
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Contexto Histórico</div>
+        <div class="dbox cream">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <!-- Linha do tempo -->
+            <line x1="20" y1="50" x2="280" y2="50" stroke="#e2d9cc" stroke-width="2"/>
+            <!-- Marcos -->
+            <circle cx="55" cy="50" r="7" fill="#0d1b2a"/>
+            <circle cx="140" cy="50" r="7" fill="#1a6b5e"/>
+            <circle cx="225" cy="50" r="7" fill="#c9a84c"/>
+            <!-- Linhas verticais -->
+            <line x1="55" y1="43" x2="55" y2="22" stroke="#0d1b2a" stroke-width="1.5"/>
+            <line x1="140" y1="57" x2="140" y2="78" stroke="#1a6b5e" stroke-width="1.5"/>
+            <line x1="225" y1="43" x2="225" y2="22" stroke="#c9a84c" stroke-width="1.5"/>
+            <!-- Textos -->
+            <text x="55" y="18" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0d1b2a" font-weight="600">Galileu</text>
+            <text x="55" y="29" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#555">1564–1642</text>
+            <text x="140" y="70" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#1a6b5e" font-weight="600">Newton</text>
+            <text x="140" y="81" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#555">1643–1727</text>
+            <text x="225" y="18" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#9a7000" font-weight="600">Principia</text>
+            <text x="225" y="29" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#555">1687</text>
+          </svg>
+        </div>
+        <div class="card outline body-text" style="font-size:12px;line-height:1.72;">
+          Galileu: inércia e queda livre independe da massa. Newton: sistematizou as leis do movimento e da gravitação nos <em>Philosophiæ Naturalis Principia Mathematica</em> (1687) — uma das maiores obras científicas da humanidade.
+        </div>
+        <div class="card body-text" style="font-size:12px;"><strong>As três leis de Newton</strong> são axiomas operacionais — não são derivadas de princípios mais fundamentais na mecânica clássica. Sua validade é experimental.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 PRIMEIRA LEI DE NEWTON -->
+<div class="slide" id="s3">
+  <div class="sh"><div class="sh-l"><span class="snum">03</span><span class="stitle">1ª Lei de Newton — Lei da Inércia</span></div><span class="sdiscip">Halliday §5.2</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Enunciado Formal</div>
+        <div class="fbox big">
+          Se $\vec{F}_{net} = \vec{0}$, então $\vec{a} = \vec{0}$
+          <span class="fl">o corpo permanece em repouso ou em MRU</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          Equivalentemente: um corpo isolado (sem forças externas resultantes) mantém sua velocidade constante. <strong>Inércia</strong> é a tendência de um corpo resistir a variações de seu estado de movimento.
+        </div>
+        <div class="card accent body-text">
+          <strong>Definição de referencial inercial via 1ª Lei:</strong><br>
+          Um referencial é inercial se e somente se um corpo isolado nele se move com velocidade constante. A 1ª Lei <em>define</em> os referenciais em que as demais leis são válidas.
+        </div>
+        <div class="card body-text">
+          <strong>Cuidado:</strong> $\vec{F}_{net}=\vec{0}$ não significa ausência de forças — significa que as forças se cancelam vetorialmente: $\sum_i \vec{F}_i = \vec{0}$.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Inércia e Massa Inercial</div>
+        <div class="card teal-l body-text" style="line-height:1.72;">
+          A <strong>massa inercial</strong> $m$ quantifica a resistência do corpo a variações de movimento. Quanto maior $m$, maior a inércia — maior a força necessária para produzir a mesma aceleração.
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Operacionalmente:</strong> aplica-se a mesma força $\vec{F}$ a dois corpos e mede-se as acelerações resultantes:
+          $$\frac{m_1}{m_2} = \frac{a_2}{a_1}$$
+          (forças iguais produzem acelerações inversamente proporcionais às massas)
+        </div>
+        <div class="card accent body-text">
+          <strong>Distinção importante:</strong><br>
+          ✦ Massa inercial: resistência à aceleração ($\vec{F} = m\vec{a}$)<br>
+          ✦ Massa gravitacional: resposta ao campo gravitacional ($\vec{P} = m\vec{g}$)<br>
+          Experimentos mostram que são iguais — <em>princípio da equivalência</em>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 SEGUNDA LEI DE NEWTON -->
+<div class="slide" id="s4">
+  <div class="sh"><div class="sh-l"><span class="snum">04</span><span class="stitle">2ª Lei de Newton — Definição de Força e Massa</span></div><span class="sdiscip">Halliday §5.3</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Enunciado e Forma Componente</div>
+        <div class="fbox big" style="font-size:22px;">
+          $\vec{F}_{net} = m\,\vec{a}$
+          <span class="fl">força resultante = massa × aceleração</span>
+        </div>
+        <div class="fbox sm" style="margin-top:5px;">
+          $F_{x,net} = m\,a_x$ &nbsp;&nbsp; $F_{y,net} = m\,a_y$ &nbsp;&nbsp; $F_{z,net} = m\,a_z$
+          <span class="fl">as três componentes são independentes</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Unidade SI da força — newton:</strong><br>
+          $1\,\text{N} = 1\,\text{kg}\cdot\text{m/s}^2$<br>
+          Um newton é a força que, aplicada a $1\,\text{kg}$, produz aceleração de $1\,\text{m/s}^2$.
+        </div>
+        <div class="card teal-l body-text">
+          <strong>Sentido físico:</strong> $\vec{F}_{net}$ e $\vec{a}$ são sempre colineares e no mesmo sentido. A aceleração é proporcional à força resultante e inversamente proporcional à massa.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Peso — Força Gravitacional</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          A força gravitacional sobre um objeto de massa $m$ próximo à superfície terrestre é o <strong>peso</strong>:
+        </div>
+        <div class="fbox">
+          $\vec{P} = m\,\vec{g}$ &nbsp;&nbsp; $|\vec{P}| = mg = m\times9{,}80\,\text{m/s}^2$
+          <span class="fl">peso — força gravitacional local</span>
+        </div>
+        <div class="card blue-l body-text" style="line-height:1.72;">
+          <strong>Peso ≠ Massa!</strong><br>
+          Massa $m$: propriedade intrínseca do corpo [kg] — constante<br>
+          Peso $P=mg$: força [N] — depende de $g$ local<br>
+          Na Lua: $g_L\approx1{,}62\,\text{m/s}^2$ → mesmo $m$, mas $P_L = mg_L \approx P/6$
+        </div>
+        <div class="card accent body-text">
+          <strong>Forma geral da 2ª Lei:</strong> Newton a formulou em termos de momento linear:<br>
+          $\vec{F}_{net} = \dfrac{d\vec{p}}{dt}$ &nbsp; onde $\vec{p} = m\vec{v}$<br>
+          Para $m = \text{cte}$: $\dfrac{d\vec{p}}{dt} = m\dfrac{d\vec{v}}{dt} = m\vec{a}$
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 DIAGRAMA DE CORPO LIVRE -->
+<div class="slide" id="s5">
+  <div class="sh"><div class="sh-l"><span class="snum">05</span><span class="stitle">Diagrama de Corpo Livre (DCL) — Metodologia</span></div><span class="sdiscip">Halliday §5.4</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">O que é e como construir</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          O <strong>Diagrama de Corpo Livre (DCL)</strong> é um esboço que representa <em>apenas</em> o objeto de interesse com todas as forças que <em>agem sobre ele</em>, desenhadas como vetores a partir do centro de massa do objeto.
+        </div>
+        <div class="card accent body-text" style="line-height:1.72;">
+          <strong>Regras do DCL:</strong><br>
+          1. Isolar o objeto (tirar do contexto)<br>
+          2. Representar cada força que age <em>sobre</em> ele (não por ele)<br>
+          3. Escolher um sistema de coordenadas conveniente<br>
+          4. Decompor forças nos eixos e aplicar $\sum F_x = ma_x$, $\sum F_y = ma_y$
+        </div>
+        <div class="card body-text" style="font-size:12px;">
+          <strong>Forças comuns:</strong> peso $\vec{P}=m\vec{g}$ (para baixo); normal $\vec{N}$ (⊥ à superfície); tensão $\vec{T}$ (ao longo da corda); atrito $\vec{f}$ (paralela à superfície).
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Exemplo — Bloco em Superfície Horizontal</div>
+        <div class="dbox cream" style="height:135px;">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="fup" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6b5e"/></marker>
+              <marker id="fdw" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#8b2012"/></marker>
+              <marker id="frt" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#2c4a7a"/></marker>
+              <marker id="flf" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#888"/></marker>
+            </defs>
+            <!-- Superfície -->
+            <line x1="60" y1="65" x2="240" y2="65" stroke="#888" stroke-width="2"/>
+            <!-- Bloco -->
+            <rect x="115" y="38" width="42" height="27" fill="#e8eef8" stroke="#2c4a7a" stroke-width="1.5" rx="3"/>
+            <!-- Peso (para baixo) -->
+            <line x1="136" y1="65" x2="136" y2="85" stroke="#8b2012" stroke-width="2.2" marker-end="url(#fdw)"/>
+            <!-- Normal (para cima) -->
+            <line x1="136" y1="38" x2="136" y2="15" stroke="#1a6b5e" stroke-width="2.2" marker-end="url(#fup)"/>
+            <!-- Força aplicada (para direita) -->
+            <line x1="157" y1="52" x2="195" y2="52" stroke="#2c4a7a" stroke-width="2.2" marker-end="url(#frt)"/>
+            <!-- Atrito (para esquerda) -->
+            <line x1="115" y1="52" x2="78" y2="52" stroke="#888" stroke-width="2.2" marker-end="url(#flf)"/>
+            <!-- cm do bloco -->
+            <circle cx="136" cy="52" r="3" fill="#555"/>
+          </svg>
+          <span class="ml" style="top:83%;left:47%;color:var(--red)">$\vec{P}=m\vec{g}$</span>
+          <span class="ml" style="top:5%;left:47%;color:var(--teal)">$\vec{N}$</span>
+          <span class="ml" style="top:50%;left:67%;color:var(--blue)">$\vec{F}_{ap}$</span>
+          <span class="ml" style="top:50%;left:16%;color:#888">$\vec{f}$</span>
+        </div>
+        <div class="card blue-l body-text" style="line-height:1.72;font-size:12px;">
+          <strong>Aplicando a 2ª Lei (eixo $+y$ p/ cima, $+x$ p/ direita):</strong><br>
+          Eixo $y$: $N - mg = 0$ &nbsp;(sem aceleração vertical)<br>
+          $\Rightarrow N = mg$<br>
+          Eixo $x$: $F_{ap} - f = ma_x$<br>
+          $\Rightarrow a_x = (F_{ap}-f)/m$
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 TIPOS DE FORÇA: NORMAL E TENSÃO -->
+<div class="slide" id="s6">
+  <div class="sh"><div class="sh-l"><span class="snum">06</span><span class="stitle">Forças de Contato — Normal e Tensão</span></div><span class="sdiscip">Halliday §5.5–5.6</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Força Normal $\vec{N}$</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          A força normal é a força de contato exercida por uma superfície sobre um objeto, sempre <strong>perpendicular</strong> à superfície. É de natureza eletrostática (repulsão entre cargas).
+        </div>
+        <div class="card body-text" style="line-height:1.72;">
+          <strong>$N$ não é sempre igual a $mg$!</strong><br>
+          Depende da geometria e das outras forças presentes:<br>
+          ✦ Superfície horizontal, sem outras forças: $N = mg$<br>
+          ✦ Plano inclinado ângulo $\theta$: $N = mg\cos\theta$<br>
+          ✦ Força vertical aplicada $F$ para cima: $N = mg - F$<br>
+          ✦ Em elevador com $a_y$: $N = m(g+a_y)$
+        </div>
+        <div class="card teal-l body-text">
+          A normal é uma <em>força de reação</em> — ajusta-se automaticamente ao valor necessário para impedir que os objetos se interpenetrem.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Tensão $T$ em Cordas e Fios Ideais</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          Uma corda <strong>ideal</strong> (inextensível e sem massa) transmite força sem perdas. A tensão $T$ é a mesma em todo o comprimento da corda. Ela age ao longo da corda, afastando-se do objeto a que está ligada.
+        </div>
+        <div class="dbox" style="height:100px;">
+          <svg viewBox="0 0 300 65" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ta" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#8b2012"/></marker>
+              <marker id="tb" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2c4a7a"/></marker>
+            </defs>
+            <!-- Teto -->
+            <line x1="0" y1="5" x2="300" y2="5" stroke="#888" stroke-width="3"/>
+            <!-- Corda -->
+            <line x1="150" y1="5" x2="150" y2="30" stroke="#888" stroke-width="2"/>
+            <!-- Bloco -->
+            <rect x="127" y="30" width="46" height="28" fill="#e8eef8" stroke="#2c4a7a" stroke-width="1.5" rx="3"/>
+            <!-- Tensão (para cima, sobre o bloco) -->
+            <line x1="150" y1="30" x2="150" y2="8" stroke="#8b2012" stroke-width="2.2" marker-end="url(#ta)"/>
+            <!-- Peso (para baixo) -->
+            <line x1="150" y1="58" x2="150" y2="64" stroke="#2c4a7a" stroke-width="2.2" marker-end="url(#tb)"/>
+          </svg>
+          <span class="ml" style="top:6%;left:54%;color:var(--red)">$T\uparrow$</span>
+          <span class="ml" style="top:78%;left:54%;color:var(--blue)">$mg\downarrow$</span>
+          <span class="ml" style="top:40%;left:23%;font-size:11px;color:#555">bloco</span>
+        </div>
+        <div class="card accent body-text" style="font-size:12px;">
+          Bloco pendurado em repouso: $\sum F_y = T - mg = 0 \Rightarrow T = mg$.<br>
+          Bloco acelerando para cima ($a>0$): $T - mg = ma \Rightarrow T = m(g+a) > mg$.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 EXEMPLO RESOLVIDO -->
+<div class="slide" id="s7">
+  <div class="sh"><div class="sh-l"><span class="snum">07</span><span class="stitle">Exemplos — 2ª Lei com DCL Completo</span></div><span class="sdiscip">Halliday §5.4–5.6</span></div>
+  <div class="sb navy" style="gap:8px;">
+    <div class="two-col" style="flex:1;">
+      <!-- Bloco no plano inclinado -->
+      <div class="card">
+        <div class="section-label">Bloco no Plano Inclinado (sem atrito)</div>
+        <div class="card outline" style="padding:7px 11px;margin-bottom:6px;font-size:12px;">
+          Bloco $m=5{,}0\,\text{kg}$ em plano inclinado $\theta=30°$. Encontrar $a$ e $N$.
+        </div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          Eixos: $x'$ paralelo ao plano ($\downarrow$), $y'$ ⊥ ao plano.<br>
+          Peso decomposto: $P_\parallel = mg\sin\theta$, &nbsp;$P_\perp = mg\cos\theta$<br><br>
+          Eixo $y'$: &nbsp;$N - mg\cos\theta = 0$<br>
+          $N = mg\cos30° = 5{,}0\times9{,}8\times0{,}866 \approx 42{,}4\,\text{N}$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$a = g\sin\theta = 9{,}8\times0{,}500 = 4{,}9\,\text{m/s}^2$ (descendo)</div>
+      </div>
+      <!-- Elevador -->
+      <div class="card">
+        <div class="section-label">Pessoa no Elevador com Aceleração</div>
+        <div class="card outline" style="padding:7px 11px;margin-bottom:6px;font-size:12px;">
+          Pessoa $m=60\,\text{kg}$ em elevador. Balança lê $N$. Calcular $N$ para: <strong>(a)</strong> $a=+2{,}0\,\text{m/s}^2$ (subindo); <strong>(b)</strong> $a=-3{,}0\,\text{m/s}^2$ (descendo).
+        </div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          2ª Lei ($+y$ p/ cima): $N - mg = ma$<br>
+          $N = m(g+a)$
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+          <div class="fbox sm">$N_a = 60(9{,}8+2{,}0)$<br>$= 708\,\text{N}$ &nbsp;<span style="font-size:10px;color:#7ff2d6">(↑ "pesa mais")</span></div>
+          <div class="fbox sm">$N_b = 60(9{,}8-3{,}0)$<br>$= 408\,\text{N}$ &nbsp;<span style="font-size:10px;color:#7ff2d6">(↓ "pesa menos")</span></div>
+        </div>
+        <div class="card teal-l" style="margin-top:6px;padding:7px 11px;font-size:12px;">
+          Queda livre: $a=-g$ → $N=0$ (impesantez). A balança lê $N$, não $mg$ — ela mede <em>força de contato</em>, não massa.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 RESUMO -->
+<div class="slide" id="s8">
+  <div class="sh"><div class="sh-l"><span class="snum">08</span><span class="stitle">Quadro Resumo — 1ª e 2ª Leis de Newton</span></div><span class="sdiscip">2FIS073 · Aula 06</span></div>
+  <div class="sb white" style="padding:10px 22px;">
+    <table class="ptable" style="margin-bottom:9px;">
+      <thead><tr><th>Lei / Conceito</th><th>Enunciado / Fórmula</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1ª Lei (Inércia)</strong></td><td>$\vec{F}_{net}=\vec{0} \Rightarrow \vec{a}=\vec{0}$</td><td>Define referencial inercial</td></tr>
+        <tr><td><strong>2ª Lei</strong></td><td>$\vec{F}_{net} = m\vec{a}$ &nbsp; (ou $\vec{F}_{net}=d\vec{p}/dt$)</td><td>Forma geral via momento linear</td></tr>
+        <tr><td><strong>Superposição</strong></td><td>$\vec{F}_{net} = \sum_i \vec{F}_i$</td><td>Soma vetorial</td></tr>
+        <tr><td><strong>Peso</strong></td><td>$\vec{P} = m\vec{g}$, $|\vec{P}|=mg$</td><td>$P\neq m$ (força vs. massa)</td></tr>
+        <tr><td><strong>Normal</strong></td><td>$\vec{N}\perp$ superfície &nbsp;($N\neq mg$ em geral)</td><td>$N=m(g+a_y)$ em elevador</td></tr>
+        <tr><td><strong>Tensão (corda ideal)</strong></td><td>$T$ uniforme ao longo da corda</td><td>Corda sem massa e inextensível</td></tr>
+      </tbody>
+    </table>
+    <div class="card accent" style="padding:9px 16px;font-size:12.5px;line-height:1.65;">
+      📖 <strong>Leitura:</strong> Halliday Vol. 1, Cap. 5 &nbsp;|&nbsp;
+      📝 <strong>Exercícios:</strong> Cap. 5 — problemas 3, 7, 13, 19, 25, 33, 41
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="slide" id="send">
+  <div class="bgrid"></div>
+  <div class="cc">
+    <div class="big">Dúvidas?</div>
+    <div class="sub">A 2ª Lei é o coração da mecânica clássica — todo problema de dinâmica reduz a $\vec{F}_{net} = m\vec{a}$.</div>
+    <div class="boxes">
+      <div class="box"><strong>Próxima Aula</strong>24/03/2026 — Aula 07<br>3ª Lei, Atrito e Aplicações<br>(Halliday, Cap. 5–6)</div>
+      <div class="box"><strong>Exercícios</strong>Halliday Cap. 5:<br>3, 7, 13, 19, 25, 33, 41</div>
+      <div class="box"><strong>Lista L1</strong>Google Classroom<br>Prazo: 09/04/2026</div>
+    </div>
+    <div class="foot">2FIS073 · AULA 06 · 1ª E 2ª LEIS DE NEWTON · PROF. DR. TIAGO DUTRA GALVÃO · UEL · 19.03.2026</div>
+  </div>
+</div>
+
+</div>
+<div class="controls">
+  <button class="btn" id="bp" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <div class="s-counter"><span class="cur" id="cn">1</span><span style="color:rgba(255,255,255,.25);font-size:11px;">/</span><span id="tn"></span></div>
+  <button class="btn" id="bn" onclick="go(1)">→</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide'),dc=document.getElementById('dots');
+let cur=0;const tot=slides.length;
+document.getElementById('tn').textContent=tot;
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dc.appendChild(d);}
+function goTo(i){slides[cur].classList.remove('active');dc.children[cur].classList.remove('active');
+cur=Math.max(0,Math.min(tot-1,i));slides[cur].classList.add('active');dc.children[cur].classList.add('active');
+document.getElementById('cn').textContent=cur+1;
+document.getElementById('bp').disabled=cur===0;document.getElementById('bn').disabled=cur===tot-1;}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1);}});
+goTo(0);
+</script>
+</body>
+</html>

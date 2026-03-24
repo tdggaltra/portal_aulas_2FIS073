@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aula 07 — 3ª Lei, Atrito e Aplicações · 2FIS073</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{
+  --navy:#0d1b2a;--navy2:#152436;--gold:#c9a84c;--gold2:#f0d98a;
+  --teal:#1a6b5e;--teal-l:#e8f5f2;--blue:#2c4a7a;--blue-l:#e8eef8;
+  --red:#8b2012;--red-l:#fceaec;
+  --cream:#f8f5ee;--white:#fff;--text:#1e2d3d;--muted:#64748b;--border:#e2d9cc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:var(--text);font-size:12.5px;}
+.presentation{max-width:960px;margin:30px auto 110px;padding:0 16px;}
+.slide{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;position:relative;}
+.slide.active{display:flex;animation:sIn .3s ease;}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh{background:var(--navy);padding:9px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.07);}
+.sh-l{display:flex;align-items:center;gap:10px;}
+.snum{background:var(--gold);color:var(--navy);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:1px;}
+.stitle{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:600;}
+.sdiscip{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:rgba(255,255,255,.22);}
+.sb{flex:1;overflow:hidden;padding:10px 22px 8px;display:flex;flex-direction:column;gap:7px;}
+.sb.cream{background:var(--cream);}
+.sb.white{background:#fff;}
+.sb.navy{background:var(--navy2);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1;min-height:0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.col{display:flex;flex-direction:column;gap:6px;min-height:0;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;flex-shrink:0;}
+.body-text{font-size:12.5px;line-height:1.62;}
+.card{background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 6px rgba(13,27,42,.07);flex-shrink:0;}
+.card.teal-l{background:var(--teal-l);}
+.card.blue-l{background:var(--blue-l);}
+.card.red-l{background:var(--red-l);}
+.card.accent{border-left:3px solid var(--gold);}
+.card.outline{border:1.5px solid var(--border);box-shadow:none;}
+.card.dark{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);}
+.fbox{background:var(--navy);color:var(--gold2);border-radius:8px;padding:7px 14px;text-align:center;flex-shrink:0;}
+.fbox .fl{font-size:9px;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;margin-top:3px;text-transform:uppercase;display:block;}
+.fbox.sm{padding:5px 12px;font-size:12px;}
+.fbox.big{padding:9px 16px;font-size:15px;}
+.dbox{position:relative;height:130px;border-radius:8px;background:#fff;overflow:hidden;flex-shrink:0;}
+.dbox.cream{background:var(--cream);}
+.dbox svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.ml{position:absolute;font-size:11.5px;line-height:1;pointer-events:none;color:var(--text);}
+.ptable{width:100%;border-collapse:collapse;font-size:11.5px;}
+.ptable th{background:var(--navy);color:rgba(255,255,255,.72);padding:7px 11px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;}
+.ptable td{padding:6px 11px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.55;}
+.ptable tr:last-child td{border:none;}
+.ptable tr:nth-child(even) td{background:rgba(13,27,42,.025);}
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(13,27,42,.93);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.35);border-radius:40px;padding:8px 16px;z-index:1000;}
+.btn{background:none;border:none;color:rgba(255,255,255,.65);cursor:pointer;font-size:20px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.btn:hover{background:rgba(201,168,76,.2);color:var(--gold);}
+.btn:disabled{opacity:.3;cursor:default;}
+.s-counter{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);min-width:48px;text-align:center;}
+.s-counter .cur{color:var(--gold);font-size:15px;}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s;}
+.dot.active{background:var(--gold);transform:scale(1.5);}
+#s1{background:var(--navy);align-items:center;justify-content:center;text-align:center;}
+#s1 .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.05)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.05)1px,transparent 1px);background-size:48px 48px;}
+#s1 .glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(139,32,18,.15),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);}
+#s1 .cc{position:relative;z-index:2;padding:28px;}
+#s1 .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+#s1 h1{font-family:'Playfair Display',serif;font-size:52px;color:#fff;line-height:1.07;margin-bottom:8px;}
+#s1 h1 em{color:var(--gold);font-style:normal;}
+#s1 .ref{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);margin-bottom:26px;letter-spacing:2px;}
+#s1 .bar{width:36px;height:2px;background:var(--gold);margin:0 auto 24px;}
+#s1 .meta{display:flex;gap:32px;justify-content:center;}
+#s1 .mi .lb{font-size:8.5px;letter-spacing:2px;color:var(--gold);font-family:'JetBrains Mono',monospace;text-transform:uppercase;display:block;margin-bottom:2px;}
+#s1 .mi .vl{font-size:12.5px;color:rgba(255,255,255,.8);font-weight:600;}
+#s1 .stag{position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.16);}
+#send{background:var(--navy);align-items:center;justify-content:center;flex-direction:column;}
+#send .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04)1px,transparent 1px);background-size:56px 56px;}
+#send .cc{position:relative;z-index:2;text-align:center;padding:28px 48px;}
+#send .big{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);margin-bottom:7px;}
+#send .sub{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:24px;}
+#send .boxes{display:flex;gap:12px;justify-content:center;margin-bottom:20px;}
+#send .box{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:9px;padding:12px 16px;font-size:12px;color:rgba(255,255,255,.7);text-align:left;min-width:170px;}
+#send .box strong{color:var(--gold);display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+#send .foot{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.14);letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="presentation">
+
+<!-- S1 CAPA -->
+<div class="slide active" id="s1">
+  <div class="bgrid"></div><div class="glow"></div>
+  <div class="stag">2FIS073 · AULA 07 · 24.03.2026</div>
+  <div class="cc">
+    <div class="ey">Unidade 3 — Dinâmica &nbsp;·&nbsp; Cap. 5–6 Halliday</div>
+    <h1>3ª Lei de Newton,<br><em>Atrito</em> e Aplicações</h1>
+    <div class="ref">FÍSICA BÁSICA I &nbsp;·&nbsp; 2FIS073 &nbsp;·&nbsp; 2026.1</div>
+    <div class="bar"></div>
+    <div class="meta">
+      <div class="mi"><span class="lb">Aula</span><span class="vl">07 — 24/03/2026</span></div>
+      <div class="mi"><span class="lb">Referência</span><span class="vl">Halliday Vol. 1, Cap. 5–6</span></div>
+      <div class="mi"><span class="lb">Professor</span><span class="vl">Prof. Dr. Tiago Dutra Galvão</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 3ª LEI — ENUNCIADO -->
+<div class="slide" id="s2">
+  <div class="sh"><div class="sh-l"><span class="snum">02</span><span class="stitle">3ª Lei de Newton — Ação e Reação</span></div><span class="sdiscip">Halliday §5.7</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Enunciado Formal</div>
+        <div class="fbox big">
+          $\vec{F}_{AB} = -\vec{F}_{BA}$
+          <span class="fl">força de $A$ sobre $B$ = oposto da força de $B$ sobre $A$</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          Se o corpo $A$ exerce uma força sobre $B$, então $B$ exerce sobre $A$ uma força de <strong>mesmo módulo</strong>, <strong>mesma direção</strong> e <strong>sentido oposto</strong>.
+        </div>
+        <div class="card red-l body-text" style="line-height:1.72;">
+          <strong>O par ação-reação:</strong><br>
+          ✦ Age em <em>objetos diferentes</em> (nunca no mesmo corpo)<br>
+          ✦ Ocorre <em>simultaneamente</em> (não há causa e efeito)<br>
+          ✦ São do <em>mesmo tipo</em> de força (ambas gravitacionais, ambas de contato, etc.)<br>
+          ✦ <em>Não se cancelam</em> pois agem em corpos distintos
+        </div>
+        <div class="card accent body-text">
+          <strong>Por que nos movemos?</strong><br>
+          Ao caminhar, o pé empurra o solo para trás ($\vec{F}_{pé\to solo}$). O solo empurra o pé para frente ($\vec{F}_{solo\to pé}$). Esta última força acelera a pessoa.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Diagrama — Bloco sobre Mesa</div>
+        <div class="dbox">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="3up" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6b5e"/></marker>
+              <marker id="3dw" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#8b2012"/></marker>
+              <marker id="3rd" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- Terra (baixo) -->
+            <rect x="0" y="72" width="300" height="18" fill="#e8f0e8" stroke="#1a6b5e" stroke-width="1"/>
+            <!-- Mesa -->
+            <rect x="80" y="52" width="140" height="20" fill="#f0e8d0" stroke="#888" stroke-width="1.2"/>
+            <!-- Bloco -->
+            <rect x="120" y="28" width="60" height="24" fill="#e8eef8" stroke="#2c4a7a" stroke-width="1.5" rx="2"/>
+            <!-- Força gravitacional Terra→Bloco (vermelho, baixo) -->
+            <line x1="150" y1="52" x2="150" y2="70" stroke="#8b2012" stroke-width="2" marker-end="url(#3dw)"/>
+            <!-- Força gravitacional Bloco→Terra (vermelho, cima, mas vai p/ baixo) -->
+            <!-- Normal mesa→bloco (verde, p/ cima) -->
+            <line x1="150" y1="28" x2="150" y2="10" stroke="#1a6b5e" stroke-width="2" marker-end="url(#3up)"/>
+            <!-- Normal bloco→mesa (ouro, p/ baixo) -->
+            <line x1="165" y1="52" x2="165" y2="68" stroke="#c9a84c" stroke-width="2" marker-end="url(#3dw)"/>
+          </svg>
+          <span class="ml" style="top:68%;left:30%;color:var(--red);font-size:10.5px">$\vec{P}=m\vec{g}$ (Terra→Bloco)</span>
+          <span class="ml" style="top:4%;left:53%;color:var(--teal);font-size:10.5px">$\vec{N}_{mesa\to bloco}$</span>
+          <span class="ml" style="top:68%;left:58%;color:var(--gold);font-size:10.5px">$\vec{N}_{bloco\to mesa}$</span>
+        </div>
+        <div class="card outline body-text" style="font-size:12px;line-height:1.72;">
+          <strong>Cuidado:</strong> $\vec{P}$ e $\vec{N}_{mesa\to bloco}$ <em>não</em> formam par ação-reação! Agem no mesmo corpo (bloco) e são de tipos diferentes.<br>
+          O par de $\vec{P}$ é a força do bloco sobre a Terra (gravitacional). O par de $\vec{N}_{mesa\to bloco}$ é $\vec{N}_{bloco\to mesa}$.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 FORÇA DE ATRITO -->
+<div class="slide" id="s3">
+  <div class="sh"><div class="sh-l"><span class="snum">03</span><span class="stitle">Forças de Atrito — Estático e Cinético</span></div><span class="sdiscip">Halliday §6.1–6.2</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Modelo do Atrito de Coulomb</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          O atrito surge do contato microscópico entre superfícies. O modelo macroscópico de Coulomb relaciona a força de atrito à força normal através de <em>coeficientes empíricos</em>.
+        </div>
+        <div class="fbox">
+          $f_s \leq \mu_s N$ &nbsp;&nbsp; (atrito estático)
+          <span class="fl">se o corpo está em repouso — assume o valor necessário até o limite</span>
+        </div>
+        <div class="fbox sm" style="margin-top:5px;">
+          $f_k = \mu_k N$ &nbsp;&nbsp; (atrito cinético)
+          <span class="fl">se o corpo desliza — valor constante, sentido oposto ao movimento</span>
+        </div>
+        <div class="card teal-l body-text" style="line-height:1.72;">
+          <strong>Hierarquia:</strong> $\mu_s > \mu_k$ sempre.<br>
+          Força máxima de atrito estático: $f_{s,max} = \mu_s N$<br>
+          Para iniciar o movimento: $F_{ap} > f_{s,max}$.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Gráfico $f$ vs. $F_{ap}$ e Propriedades</div>
+        <div class="dbox cream" style="height:125px;">
+          <svg viewBox="0 0 270 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="gax2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker>
+            </defs>
+            <!-- Eixos -->
+            <line x1="25" y1="68" x2="255" y2="68" stroke="#aaa" stroke-width="1.4" marker-end="url(#gax2)"/>
+            <line x1="25" y1="68" x2="25" y2="10" stroke="#aaa" stroke-width="1.4" marker-end="url(#gax2)"/>
+            <!-- Fase estática (reta 45°) -->
+            <line x1="25" y1="68" x2="125" y2="18" stroke="#1a6b5e" stroke-width="2.2"/>
+            <!-- Queda para cinético -->
+            <line x1="125" y1="18" x2="140" y2="28" stroke="#1a6b5e" stroke-width="2.2"/>
+            <!-- Cinético (constante) -->
+            <line x1="140" y1="28" x2="245" y2="28" stroke="#c9a84c" stroke-width="2.2"/>
+            <!-- Linhas de referência -->
+            <line x1="25" y1="18" x2="125" y2="18" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="25" y1="28" x2="140" y2="28" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="125" y1="18" x2="125" y2="68" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+          </svg>
+          <span class="ml" style="top:5%;left:3%;color:#888;font-size:10px">$f$</span>
+          <span class="ml" style="top:82%;left:92%;color:#888;font-size:10px">$F_{ap}$</span>
+          <span class="ml" style="top:8%;left:15%;color:var(--teal);font-size:10px">$f_{s,max}=\mu_s N$</span>
+          <span class="ml" style="top:28%;left:55%;color:var(--gold);font-size:10px">$f_k=\mu_k N$</span>
+          <span class="ml" style="top:55%;left:42%;color:#888;font-size:10px">$F_{ap}^*$ (início mov.)</span>
+        </div>
+        <div class="card outline body-text" style="font-size:12px;line-height:1.72;">
+          <strong>Propriedades do modelo de Coulomb:</strong><br>
+          ✦ $f$ independe da área de contato<br>
+          ✦ $f$ proporcional a $N$ (coeficiente empírico $\mu$)<br>
+          ✦ $f_k$ independe da velocidade (para $v$ moderadas)<br>
+          ✦ $\mu_s$ e $\mu_k$ dependem do par de materiais
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 TABELA COEFICIENTES + PLANO INCLINADO -->
+<div class="slide" id="s4">
+  <div class="sh"><div class="sh-l"><span class="snum">04</span><span class="stitle">Coeficientes de Atrito e Plano Inclinado com Atrito</span></div><span class="sdiscip">Halliday §6.1–6.2</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Coeficientes Típicos (valores aproximados)</div>
+        <table class="ptable">
+          <thead><tr><th>Superfícies</th><th>$\mu_s$</th><th>$\mu_k$</th></tr></thead>
+          <tbody>
+            <tr><td>Aço sobre aço (seco)</td><td>$0{,}74$</td><td>$0{,}57$</td></tr>
+            <tr><td>Alumínio sobre aço</td><td>$0{,}61$</td><td>$0{,}47$</td></tr>
+            <tr><td>Madeira sobre madeira</td><td>$0{,}40$</td><td>$0{,}20$</td></tr>
+            <tr><td>Borracha sobre concreto</td><td>$0{,}90$</td><td>$0{,}70$</td></tr>
+            <tr><td>Gelo sobre gelo</td><td>$0{,}10$</td><td>$0{,}03$</td></tr>
+            <tr><td>Tendão sobre osso</td><td>$0{,}01$</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="card teal-l body-text" style="margin-top:6px;font-size:12px;">
+          Estes valores são aproximados e dependem de temperatura, umidade e acabamento superficial. Use-os como referência; valores precisos requerem medição.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Plano Inclinado com Atrito Cinético</div>
+        <div class="dbox" style="height:110px;">
+          <svg viewBox="0 0 270 78" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="pnv" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d1b2a"/></marker>
+              <marker id="ptl" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="prd" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#8b2012"/></marker>
+              <marker id="pgd" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- Plano inclinado -->
+            <polygon points="20,72 220,72 220,20" fill="#f0e8d0" stroke="#888" stroke-width="1.5"/>
+            <!-- Bloco (rotacionado) -->
+            <g transform="translate(115,50) rotate(-14)">
+              <rect x="-20" y="-14" width="38" height="28" fill="#e8eef8" stroke="#2c4a7a" stroke-width="1.5" rx="2"/>
+            </g>
+            <!-- Peso (vertical, vermelho) -->
+            <line x1="115" y1="50" x2="115" y2="72" stroke="#8b2012" stroke-width="2" marker-end="url(#prd)"/>
+            <!-- Normal (⊥ plano, verde) -->
+            <line x1="115" y1="44" x2="96" y2="24" stroke="#1a6b5e" stroke-width="2" marker-end="url(#ptl)"/>
+            <!-- Atrito (paralelo ao plano, p/ cima, ouro) -->
+            <line x1="100" y1="50" x2="68" y2="59" stroke="#c9a84c" stroke-width="2" marker-end="url(#pgd)"/>
+            <!-- Ângulo theta -->
+            <path d="M 210,72 A 30,30 0 0 0 185,62" fill="none" stroke="#888" stroke-width="1.3"/>
+          </svg>
+          <span class="ml" style="top:75%;left:37%;color:var(--red)">$m\vec{g}$</span>
+          <span class="ml" style="top:18%;left:24%;color:var(--teal)">$\vec{N}$</span>
+          <span class="ml" style="top:62%;left:14%;color:var(--gold)">$\vec{f}_k$</span>
+          <span class="ml" style="top:70%;left:73%;color:#888;font-size:10px">$\theta$</span>
+        </div>
+        <div class="card body-text" style="font-size:12px;line-height:1.72;">
+          Eixos paralelo ($x'$↓) e perpendicular ($y'$↑) ao plano:<br>
+          $y'$: $N - mg\cos\theta = 0 \Rightarrow N = mg\cos\theta$<br>
+          $x'$: $mg\sin\theta - f_k = ma$
+        </div>
+        <div class="fbox sm">
+          $a = g(\sin\theta - \mu_k\cos\theta)$
+          <span class="fl">positivo se $\tan\theta > \mu_k$ (desliza); nulo se $\tan\theta = \mu_k$</span>
+        </div>
+        <div class="card accent body-text" style="font-size:12px;">
+          <strong>Ângulo de repouso:</strong> bloco em equilíbrio quando $\tan\theta = \mu_s$ → $\theta_{max} = \arctan\mu_s$.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 SISTEMA DE ATWOOD -->
+<div class="slide" id="s5">
+  <div class="sh"><div class="sh-l"><span class="snum">05</span><span class="stitle">Máquina de Atwood — Aplicação das 3 Leis</span></div><span class="sdiscip">Halliday §5.5</span></div>
+  <div class="sb cream" style="gap:8px;">
+    <div class="card outline" style="padding:9px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px">Enunciado</div>
+      <div class="body-text">Dois blocos de massas $m_1 < m_2$ são ligados por uma corda ideal sobre uma polia ideal (sem atrito, sem massa). Deduzir a aceleração $a$ do sistema e a tensão $T$ na corda.</div>
+    </div>
+    <div class="two-col" style="flex:1;">
+      <div class="col">
+        <div class="section-label">DCL dos Dois Blocos e Polia</div>
+        <div class="dbox cream" style="height:160px;">
+          <svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="au" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="ad" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#8b2012"/></marker>
+            </defs>
+            <!-- Teto -->
+            <line x1="100" y1="6" x2="200" y2="6" stroke="#888" stroke-width="3"/>
+            <!-- Polia -->
+            <circle cx="150" cy="14" r="9" fill="none" stroke="#888" stroke-width="2"/>
+            <circle cx="150" cy="14" r="3" fill="#888"/>
+            <!-- Cordas -->
+            <line x1="141" y1="14" x2="75" y2="14" stroke="#888" stroke-width="1.5"/>
+            <line x1="75" y1="14" x2="75" y2="38" stroke="#888" stroke-width="1.5"/>
+            <line x1="159" y1="14" x2="225" y2="14" stroke="#888" stroke-width="1.5"/>
+            <line x1="225" y1="14" x2="225" y2="38" stroke="#888" stroke-width="1.5"/>
+            <!-- Bloco m1 (esq) -->
+            <rect x="55" y="38" width="40" height="28" fill="#e8f5f2" stroke="#1a6b5e" stroke-width="1.5" rx="2"/>
+            <!-- Bloco m2 (dir) -->
+            <rect x="205" y="38" width="40" height="35" fill="#fceaec" stroke="#8b2012" stroke-width="1.5" rx="2"/>
+            <!-- Forças m1: T (cima) e m1g (baixo) -->
+            <line x1="75" y1="38" x2="75" y2="18" stroke="#1a6b5e" stroke-width="2" marker-end="url(#au)"/>
+            <line x1="75" y1="66" x2="75" y2="86" stroke="#8b2012" stroke-width="2" marker-end="url(#ad)"/>
+            <!-- Forças m2: T (cima) e m2g (baixo) -->
+            <line x1="225" y1="38" x2="225" y2="18" stroke="#1a6b5e" stroke-width="2" marker-end="url(#au)"/>
+            <line x1="225" y1="73" x2="225" y2="93" stroke="#8b2012" stroke-width="2.5" marker-end="url(#ad)"/>
+            <!-- a setas -->
+            <line x1="55" y1="52" x2="35" y2="52" stroke="#c9a84c" stroke-width="1.5" marker-end="url(#au)" style="marker-end:url(#au)"/>
+          </svg>
+          <span class="ml" style="top:38%;left:15%;color:var(--teal)">$T$</span>
+          <span class="ml" style="top:38%;left:77%;color:var(--teal)">$T$</span>
+          <span class="ml" style="top:78%;left:18%;color:var(--red)">$m_1g$</span>
+          <span class="ml" style="top:85%;left:74%;color:var(--red)">$m_2g$</span>
+          <span class="ml" style="top:45%;left:23%;color:#888;font-size:10px">$m_1$</span>
+          <span class="ml" style="top:45%;left:72%;color:#888;font-size:10px">$m_2$</span>
+          <span class="ml" style="top:46%;left:3%;color:var(--gold);font-size:10px">$a\uparrow$</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Dedução — 2ª Lei para cada bloco</div>
+        <div class="card outline body-text" style="line-height:1.72;font-size:12px;">
+          Vínculo: corda inextensível → ambos têm aceleração $a$ (módulo).<br>
+          $m_1$ sobe ($+a$) e $m_2$ desce ($-a$).
+        </div>
+        <div class="card body-text" style="font-size:12.5px;line-height:1.88;">
+          Para $m_1$ (eixo $+y$ p/ cima):<br>
+          $T - m_1 g = m_1 a$ &nbsp;&nbsp; ...(i)<br>
+          Para $m_2$ (eixo $+y$ p/ baixo):<br>
+          $m_2 g - T = m_2 a$ &nbsp;&nbsp; ...(ii)
+        </div>
+        <div class="card body-text" style="font-size:12px;">
+          Somando (i) + (ii) para eliminar $T$:<br>
+          $(m_2-m_1)g = (m_1+m_2)a$
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;">
+          <div class="fbox sm">$a = \dfrac{(m_2-m_1)\,g}{m_1+m_2}$</div>
+          <div class="fbox sm">$T = \dfrac{2\,m_1 m_2\,g}{m_1+m_2}$<span class="fl">de (i): $T=m_1(g+a)$</span></div>
+        </div>
+        <div class="card teal-l body-text" style="font-size:12px;margin-top:4px;">
+          <strong>Verificação dos limites:</strong> se $m_1=m_2$: $a=0$, $T=m_1g$ ✅. Se $m_1\to 0$: $a\to g$, $T\to 0$ (queda livre de $m_2$) ✅.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 EXEMPLO ATRITO + 3ª LEI -->
+<div class="slide" id="s6">
+  <div class="sh"><div class="sh-l"><span class="snum">06</span><span class="stitle">Exemplo — Sistema de Dois Blocos com Atrito</span></div><span class="sdiscip">Halliday Cap. 5–6</span></div>
+  <div class="sb navy" style="gap:8px;">
+    <div class="card dark" style="padding:9px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px">Enunciado</div>
+      <div style="font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.62;">
+        Bloco $A$ ($m_A = 4{,}0\,\text{kg}$) sobre mesa horizontal com $\mu_k = 0{,}25$, ligado por corda ideal (sobre polia) ao bloco $B$ ($m_B = 2{,}0\,\text{kg}$) pendurado. Encontrar $a$ e $T$.
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex:1;">
+      <div class="card">
+        <div class="section-label">DCL do bloco $A$ (horizontal)</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $y$: $N = m_A g = 39{,}2\,\text{N}$<br>
+          $f_k = \mu_k N = 0{,}25\times39{,}2$<br>
+          $f_k = 9{,}8\,\text{N}$<br><br>
+          $x$ ($+$ p/ direita):<br>
+          $T - f_k = m_A a$ &nbsp; ...(i)
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">DCL do bloco $B$ (vertical)</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $+y$ p/ baixo:<br>
+          $m_B g - T = m_B a$ &nbsp; ...(ii)<br><br>
+          Somando (i)+(ii):<br>
+          $m_B g - f_k = (m_A+m_B)a$<br>
+          $19{,}6 - 9{,}8 = 6{,}0\,a$
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Resultados e Verificação</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $a = 9{,}8/6{,}0 \approx 1{,}63\,\text{m/s}^2$<br><br>
+          De (ii):<br>
+          $T = m_B(g-a)$<br>
+          $= 2{,}0(9{,}8-1{,}63)$<br>
+          $= 2{,}0\times8{,}17$<br>
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$a\approx1{,}63\,\text{m/s}^2$; &nbsp;$T\approx16{,}3\,\text{N}$</div>
+        <div class="card teal-l" style="margin-top:6px;padding:7px 10px;font-size:11.5px;line-height:1.6;">
+          Verificação via (i): $T - f_k = 16{,}3 - 9{,}8 = 6{,}5 = m_A a = 4\times1{,}63$ ✅
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 RESUMO -->
+<div class="slide" id="s7">
+  <div class="sh"><div class="sh-l"><span class="snum">07</span><span class="stitle">Quadro Resumo — 3ª Lei, Atrito e Estratégia DCL</span></div><span class="sdiscip">2FIS073 · Aula 07</span></div>
+  <div class="sb white" style="padding:10px 22px;">
+    <table class="ptable" style="margin-bottom:9px;">
+      <thead><tr><th>Conceito</th><th>Fórmula / Regra</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>3ª Lei</strong></td><td>$\vec{F}_{AB} = -\vec{F}_{BA}$</td><td>Par age em <em>objetos diferentes</em></td></tr>
+        <tr><td><strong>Atrito estático</strong></td><td>$f_s \leq \mu_s N$</td><td>$f_s = \mu_s N$ no iminente deslizamento</td></tr>
+        <tr><td><strong>Atrito cinético</strong></td><td>$f_k = \mu_k N$ (oposto ao mov.)</td><td>$\mu_k < \mu_s$ sempre</td></tr>
+        <tr><td><strong>Plano inclinado</strong></td><td>$a=g(\sin\theta-\mu_k\cos\theta)$</td><td>Desliza se $\tan\theta > \mu_s$</td></tr>
+        <tr><td><strong>Atwood</strong></td><td>$a=(m_2-m_1)g/(m_1+m_2)$; &nbsp;$T=2m_1m_2g/(m_1+m_2)$</td><td>$m_2>m_1$</td></tr>
+        <tr><td><strong>Estratégia DCL</strong></td><td>1. Isolar · 2. Forças sobre obj. · 3. Eixos · 4. $\sum F=ma$</td><td>Uma equação por eixo</td></tr>
+      </tbody>
+    </table>
+    <div class="card accent" style="padding:9px 16px;font-size:12.5px;line-height:1.65;">
+      📖 <strong>Leitura:</strong> Halliday Vol. 1, Cap. 5–6 &nbsp;|&nbsp;
+      📝 <strong>Exercícios:</strong> Cap. 5 — 43, 49, 55; &nbsp; Cap. 6 — 3, 9, 17, 25, 35
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="slide" id="send">
+  <div class="bgrid"></div>
+  <div class="cc">
+    <div class="big">Dúvidas?</div>
+    <div class="sub">Toda a mecânica clássica de partículas é construída sobre as três leis de Newton.</div>
+    <div class="boxes">
+      <div class="box"><strong>Próxima Aula</strong>26/03/2026 — Aula 08<br>Trabalho e Energia Cinética<br>(Halliday, Cap. 7)</div>
+      <div class="box"><strong>Exercícios</strong>Cap. 5: 43, 49, 55<br>Cap. 6: 3, 9, 17, 25, 35</div>
+      <div class="box"><strong>Lista L1</strong>Google Classroom<br>Prazo: 09/04/2026</div>
+    </div>
+    <div class="foot">2FIS073 · AULA 07 · 3ª LEI · ATRITO · APLICAÇÕES · PROF. DR. TIAGO DUTRA GALVÃO · UEL · 24.03.2026</div>
+  </div>
+</div>
+
+</div>
+<div class="controls">
+  <button class="btn" id="bp" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <div class="s-counter"><span class="cur" id="cn">1</span><span style="color:rgba(255,255,255,.25);font-size:11px;">/</span><span id="tn"></span></div>
+  <button class="btn" id="bn" onclick="go(1)">→</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide'),dc=document.getElementById('dots');
+let cur=0;const tot=slides.length;
+document.getElementById('tn').textContent=tot;
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dc.appendChild(d);}
+function goTo(i){slides[cur].classList.remove('active');dc.children[cur].classList.remove('active');
+cur=Math.max(0,Math.min(tot-1,i));slides[cur].classList.add('active');dc.children[cur].classList.add('active');
+document.getElementById('cn').textContent=cur+1;
+document.getElementById('bp').disabled=cur===0;document.getElementById('bn').disabled=cur===tot-1;}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1);}});
+goTo(0);
+</script>
+</body>
+</html>

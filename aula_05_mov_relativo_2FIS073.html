@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aula 05 — Movimento Relativo · 2FIS073</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{
+  --navy:#0d1b2a;--navy2:#152436;--gold:#c9a84c;--gold2:#f0d98a;
+  --teal:#1a6b5e;--teal-l:#e8f5f2;--blue:#2c4a7a;--blue-l:#e8eef8;
+  --red:#8b2012;--red-l:#fceaec;
+  --cream:#f8f5ee;--white:#fff;--text:#1e2d3d;--muted:#64748b;--border:#e2d9cc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:var(--text);font-size:12.5px;}
+.presentation{max-width:960px;margin:30px auto 110px;padding:0 16px;}
+.slide{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;position:relative;}
+.slide.active{display:flex;animation:sIn .3s ease;}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh{background:var(--navy);padding:9px 22px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.07);}
+.sh-l{display:flex;align-items:center;gap:10px;}
+.snum{background:var(--gold);color:var(--navy);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:1px;}
+.stitle{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:600;}
+.sdiscip{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:rgba(255,255,255,.22);}
+.sb{flex:1;overflow:hidden;padding:10px 22px 8px;display:flex;flex-direction:column;gap:7px;}
+.sb.cream{background:var(--cream);}
+.sb.white{background:#fff;}
+.sb.navy{background:var(--navy2);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1;min-height:0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.col{display:flex;flex-direction:column;gap:6px;min-height:0;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;flex-shrink:0;}
+.body-text{font-size:12.5px;line-height:1.62;}
+.small{font-size:11.5px;color:var(--muted);line-height:1.58;}
+.card{background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 6px rgba(13,27,42,.07);flex-shrink:0;}
+.card.teal-l{background:var(--teal-l);}
+.card.blue-l{background:var(--blue-l);}
+.card.red-l{background:var(--red-l);}
+.card.accent{border-left:3px solid var(--gold);}
+.card.outline{border:1.5px solid var(--border);box-shadow:none;}
+.card.dark{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);}
+.fbox{background:var(--navy);color:var(--gold2);border-radius:8px;padding:7px 14px;text-align:center;flex-shrink:0;}
+.fbox .fl{font-size:9px;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;margin-top:3px;text-transform:uppercase;display:block;}
+.fbox.sm{padding:5px 12px;font-size:12px;}
+.fbox.big{padding:9px 16px;font-size:15px;}
+.dbox{position:relative;height:130px;border-radius:8px;background:#fff;overflow:hidden;flex-shrink:0;}
+.dbox.cream{background:var(--cream);}
+.dbox svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.ml{position:absolute;font-size:11.5px;line-height:1;pointer-events:none;color:var(--text);}
+.ptable{width:100%;border-collapse:collapse;font-size:11.5px;}
+.ptable th{background:var(--navy);color:rgba(255,255,255,.72);padding:7px 11px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;}
+.ptable td{padding:6px 11px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.55;}
+.ptable tr:last-child td{border:none;}
+.ptable tr:nth-child(even) td{background:rgba(13,27,42,.025);}
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(13,27,42,.93);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.35);border-radius:40px;padding:8px 16px;z-index:1000;}
+.btn{background:none;border:none;color:rgba(255,255,255,.65);cursor:pointer;font-size:20px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.btn:hover{background:rgba(201,168,76,.2);color:var(--gold);}
+.btn:disabled{opacity:.3;cursor:default;}
+.s-counter{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);min-width:48px;text-align:center;}
+.s-counter .cur{color:var(--gold);font-size:15px;}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s;}
+.dot.active{background:var(--gold);transform:scale(1.5);}
+/* Cover */
+#s1{background:var(--navy);align-items:center;justify-content:center;text-align:center;}
+#s1 .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.05)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.05)1px,transparent 1px);background-size:48px 48px;}
+#s1 .glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(26,107,94,.18),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);}
+#s1 .cc{position:relative;z-index:2;padding:28px;}
+#s1 .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+#s1 h1{font-family:'Playfair Display',serif;font-size:58px;color:#fff;line-height:1.05;margin-bottom:8px;}
+#s1 h1 em{color:var(--teal);font-style:normal;}
+#s1 .ref{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);margin-bottom:26px;letter-spacing:2px;}
+#s1 .bar{width:36px;height:2px;background:var(--gold);margin:0 auto 24px;}
+#s1 .meta{display:flex;gap:32px;justify-content:center;}
+#s1 .mi .lb{font-size:8.5px;letter-spacing:2px;color:var(--gold);font-family:'JetBrains Mono',monospace;text-transform:uppercase;display:block;margin-bottom:2px;}
+#s1 .mi .vl{font-size:12.5px;color:rgba(255,255,255,.8);font-weight:600;}
+#s1 .stag{position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.16);}
+/* Closing */
+#send{background:var(--navy);align-items:center;justify-content:center;flex-direction:column;}
+#send .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04)1px,transparent 1px);background-size:56px 56px;}
+#send .cc{position:relative;z-index:2;text-align:center;padding:28px 48px;}
+#send .big{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);margin-bottom:7px;}
+#send .sub{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:24px;}
+#send .boxes{display:flex;gap:12px;justify-content:center;margin-bottom:20px;}
+#send .box{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:9px;padding:12px 16px;font-size:12px;color:rgba(255,255,255,.7);text-align:left;min-width:170px;}
+#send .box strong{color:var(--gold);display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+#send .foot{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.14);letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="presentation">
+
+<!-- ═══ S1 CAPA ═══ -->
+<div class="slide active" id="s1">
+  <div class="bgrid"></div><div class="glow"></div>
+  <div class="stag">2FIS073 · AULA 05 · 17.03.2026</div>
+  <div class="cc">
+    <div class="ey">Unidade 2 &nbsp;·&nbsp; Cap. 4 §4.8 Halliday</div>
+    <h1><em>Movimento</em><br>Relativo</h1>
+    <div class="ref">FÍSICA BÁSICA I &nbsp;·&nbsp; 2FIS073 &nbsp;·&nbsp; 2026.1</div>
+    <div class="bar"></div>
+    <div class="meta">
+      <div class="mi"><span class="lb">Aula</span><span class="vl">05 — 17/03/2026</span></div>
+      <div class="mi"><span class="lb">Referência</span><span class="vl">Halliday Vol. 1, Cap. 4 §4.8</span></div>
+      <div class="mi"><span class="lb">Professor</span><span class="vl">Prof. Dr. Tiago Dutra Galvão</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2 REFERENCIAIS E MOTIVAÇÃO ═══ -->
+<div class="slide" id="s2">
+  <div class="sh"><div class="sh-l"><span class="snum">02</span><span class="stitle">Referenciais de Referência — Motivação</span></div><span class="sdiscip">Halliday §4.8</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">O que é um referencial?</div>
+        <div class="card outline body-text">
+          Um <strong>referencial</strong> (frame of reference) é um sistema de coordenadas associado a um observador, juntamente com um relógio. Toda medida cinemática — posição, velocidade, aceleração — é feita <em>em relação</em> a um referencial específico.
+        </div>
+        <div class="card teal-l body-text">
+          <strong>Fato fundamental:</strong> posição e velocidade de um objeto <em>dependem do referencial</em> escolhido. Não há referencial privilegiado no universo (princípio da relatividade de Galileu).
+        </div>
+        <div class="card accent body-text">
+          <strong>Exemplos cotidianos:</strong><br>
+          ✦ Passageiro no trem: bola cai verticalmente (ref. trem).<br>
+          ✦ Observador na plataforma: bola segue parábola (ref. solo).<br>
+          ✦ Ambas as descrições são corretas — em seus próprios referenciais.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Dois Referenciais: $S$ (fixo) e $S'$ (móvel)</div>
+        <div class="dbox">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="rax" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker>
+              <marker id="rnv" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d1b2a"/></marker>
+              <marker id="rtl" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="rgd" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- Ref S (azul, fixo) -->
+            <line x1="25" y1="75" x2="110" y2="75" stroke="#2c4a7a" stroke-width="1.4" marker-end="url(#rax)"/>
+            <line x1="25" y1="75" x2="25" y2="15" stroke="#2c4a7a" stroke-width="1.4" marker-end="url(#rax)"/>
+            <circle cx="25" cy="75" r="3.5" fill="#2c4a7a"/>
+            <!-- Ref S' (teal, movendo) -->
+            <line x1="130" y1="65" x2="215" y2="65" stroke="#1a6b5e" stroke-width="1.4" marker-end="url(#rax)"/>
+            <line x1="130" y1="65" x2="130" y2="14" stroke="#1a6b5e" stroke-width="1.4" marker-end="url(#rax)"/>
+            <circle cx="130" cy="65" r="3.5" fill="#1a6b5e"/>
+            <!-- Partícula P -->
+            <circle cx="210" cy="30" r="6" fill="#0d1b2a"/>
+            <!-- r (S ate P) -->
+            <line x1="25" y1="75" x2="206" y2="31" stroke="#0d1b2a" stroke-width="1.8" marker-end="url(#rnv)"/>
+            <!-- r' (S' ate P) -->
+            <line x1="130" y1="65" x2="206" y2="31" stroke="#1a6b5e" stroke-width="1.8" marker-end="url(#rtl)"/>
+            <!-- R (S ate S') -->
+            <line x1="25" y1="75" x2="128" y2="66" stroke="#c9a84c" stroke-width="1.8" marker-end="url(#rgd)"/>
+            <!-- v_rel seta de S' -->
+            <line x1="130" y1="55" x2="160" y2="55" stroke="#c9a84c" stroke-width="1.5" marker-end="url(#rgd)"/>
+          </svg>
+          <span class="ml" style="top:4%;left:3%;color:#2c4a7a;font-size:10px">$S$</span>
+          <span class="ml" style="top:4%;left:43%;color:var(--teal);font-size:10px">$S'$</span>
+          <span class="ml" style="top:10%;left:72%;color:#0d1b2a;font-size:10.5px">$P$</span>
+          <span class="ml" style="top:50%;left:30%;color:#0d1b2a">$\vec{r}$</span>
+          <span class="ml" style="top:36%;left:62%;color:var(--teal)">$\vec{r}'$</span>
+          <span class="ml" style="top:76%;left:40%;color:var(--gold)">$\vec{R}$</span>
+          <span class="ml" style="top:55%;left:52%;color:var(--gold);font-size:10px">$\vec{v}_{S'S}$</span>
+        </div>
+        <div class="fbox sm">
+          $\vec{r} = \vec{R} + \vec{r}'$
+          <span class="fl">relação entre posições em $S$ e $S'$</span>
+        </div>
+        <div class="card outline body-text">$\vec{R}$: posição da origem de $S'$ medida em $S$. A relação vale em qualquer instante.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S3 TRANSFORMAÇÕES DE GALILEU ═══ -->
+<div class="slide" id="s3">
+  <div class="sh"><div class="sh-l"><span class="snum">03</span><span class="stitle">Transformações de Galileu — Posição, Velocidade e Aceleração</span></div><span class="sdiscip">Halliday §4.8</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Derivação — De Posição a Velocidade</div>
+        <div class="card outline body-text">
+          Partindo de $\vec{r} = \vec{R} + \vec{r}'$, diferenciamos em relação ao tempo (em $S$):
+        </div>
+        <div class="fbox" style="font-size:13px;">
+          $\dfrac{d\vec{r}}{dt} = \dfrac{d\vec{R}}{dt} + \dfrac{d\vec{r}'}{dt}$
+        </div>
+        <div class="card body-text" style="line-height:1.72;">
+          Identificando cada termo:<br>
+          $\dfrac{d\vec{r}}{dt} = \vec{v}_{PS}$ &nbsp; (velocidade de $P$ em $S$)<br>
+          $\dfrac{d\vec{R}}{dt} = \vec{v}_{S'S}$ &nbsp; (velocidade de $S'$ em relação a $S$)<br>
+          $\dfrac{d\vec{r}'}{dt} = \vec{v}_{PS'}$ &nbsp; (velocidade de $P$ em $S'$)
+        </div>
+        <div class="fbox big">
+          $\vec{v}_{PS} = \vec{v}_{PS'} + \vec{v}_{S'S}$
+          <span class="fl">lei de adição de velocidades de Galileu</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Aceleração — Referenciais Inerciais</div>
+        <div class="card outline body-text">
+          Diferenciando a lei de adição de velocidades:
+          $$\frac{d\vec{v}_{PS}}{dt} = \frac{d\vec{v}_{PS'}}{dt} + \frac{d\vec{v}_{S'S}}{dt}$$
+        </div>
+        <div class="card blue-l body-text" style="line-height:1.72;">
+          Se $S'$ se move com <strong>velocidade constante</strong> em relação a $S$ (referencial inercial):
+          $$\frac{d\vec{v}_{S'S}}{dt} = \vec{0}$$
+        </div>
+        <div class="fbox big">
+          $\vec{a}_{PS} = \vec{a}_{PS'}$
+          <span class="fl">aceleração é a mesma em todos os referenciais inerciais</span>
+        </div>
+        <div class="card teal-l body-text">
+          <strong>Conclusão fundamental:</strong> as Leis de Newton têm a mesma forma em todos os referenciais inerciais (princípio da relatividade de Galileu). A aceleração não depende do referencial inercial escolhido.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S4 EXEMPLO — RIO E BARCO ═══ -->
+<div class="slide" id="s4">
+  <div class="sh"><div class="sh-l"><span class="snum">04</span><span class="stitle">Exemplo — Barco Atravessando um Rio com Correnteza</span></div><span class="sdiscip">Halliday §4.8</span></div>
+  <div class="sb white" style="gap:8px;">
+    <div class="card outline" style="padding:9px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px">Enunciado</div>
+      <div class="body-text">Um barco pode atingir velocidade $v_{BW} = 8{,}0\,\text{m/s}$ <em>em relação à água</em>. O rio tem correnteza $v_{WS} = 6{,}0\,\text{m/s}$ para leste <em>em relação ao solo</em>. O barco aponta para o norte. <strong>(a)</strong> Velocidade do barco em relação ao solo. <strong>(b)</strong> Em que direção o piloto deve apontar o barco para chegar exatamente à margem oposta (norte)?</div>
+    </div>
+    <div class="two-col" style="flex:1;">
+      <div class="col">
+        <div class="section-label">(a) Barco aponta para o norte</div>
+        <div class="dbox" style="height:140px;">
+          <svg viewBox="0 0 270 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ba" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2c4a7a"/></marker>
+              <marker id="bw" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="bg" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- Rio (margem) -->
+            <rect x="0" y="0" width="270" height="90" fill="#e8f5f2" rx="0"/>
+            <line x1="0" y1="5" x2="270" y2="5" stroke="#1a6b5e" stroke-width="2"/>
+            <line x1="0" y1="85" x2="270" y2="85" stroke="#1a6b5e" stroke-width="2"/>
+            <!-- Correnteza (leste) -->
+            <line x1="40" y1="48" x2="100" y2="48" stroke="#1a6b5e" stroke-width="1.8" marker-end="url(#bw)"/>
+            <!-- v_BW (norte) -->
+            <line x1="135" y1="80" x2="135" y2="15" stroke="#2c4a7a" stroke-width="2" marker-end="url(#ba)"/>
+            <!-- v_BS resultante -->
+            <line x1="135" y1="80" x2="215" y2="15" stroke="#c9a84c" stroke-width="2.2" marker-end="url(#bg)" stroke-dasharray="6,4"/>
+            <!-- ângulo alfa -->
+            <path d="M 135,60 A 20,20 0 0 1 148,52" fill="none" stroke="#888" stroke-width="1.3"/>
+          </svg>
+          <span class="ml" style="top:46%;left:16%;color:var(--teal);font-size:10.5px">$\vec{v}_{WS}$ (leste)</span>
+          <span class="ml" style="top:40%;left:47%;color:var(--blue)">$\vec{v}_{BW}$</span>
+          <span class="ml" style="top:25%;left:66%;color:var(--gold)">$\vec{v}_{BS}$</span>
+          <span class="ml" style="top:60%;left:52%;color:#888;font-size:10px">$\alpha$</span>
+        </div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          $\vec{v}_{BS} = \vec{v}_{BW} + \vec{v}_{WS}$<br>
+          $v_{BS} = \sqrt{v_{BW}^2 + v_{WS}^2} = \sqrt{64+36} = 10\,\text{m/s}$<br>
+          $\alpha = \arctan(v_{WS}/v_{BW}) = \arctan(6/8) = 36{,}9°$ a leste do norte
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">(b) Barco aponta a noroeste para ir direto ao norte</div>
+        <div class="dbox" style="height:140px;">
+          <svg viewBox="0 0 270 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ca" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2c4a7a"/></marker>
+              <marker id="cw" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="cg" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c9a84c"/></marker>
+            </defs>
+            <rect x="0" y="0" width="270" height="90" fill="#e8f5f2" rx="0"/>
+            <line x1="0" y1="5" x2="270" y2="5" stroke="#1a6b5e" stroke-width="2"/>
+            <line x1="0" y1="85" x2="270" y2="85" stroke="#1a6b5e" stroke-width="2"/>
+            <!-- Correnteza (leste) -->
+            <line x1="170" y1="48" x2="230" y2="48" stroke="#1a6b5e" stroke-width="1.8" marker-end="url(#cw)"/>
+            <!-- v_BW (noroeste — inclinado para a esquerda) -->
+            <line x1="135" y1="80" x2="75" y2="12" stroke="#2c4a7a" stroke-width="2" marker-end="url(#ca)"/>
+            <!-- v_BS resultante (norte — vertical) -->
+            <line x1="135" y1="80" x2="135" y2="14" stroke="#c9a84c" stroke-width="2.5" marker-end="url(#cg)"/>
+            <!-- ângulo beta -->
+            <path d="M 135,60 A 20,20 0 0 0 122,52" fill="none" stroke="#888" stroke-width="1.3"/>
+            <!-- retângulo do triângulo -->
+            <line x1="75" y1="12" x2="135" y2="12" stroke="#bbb" stroke-width="1" stroke-dasharray="3,3"/>
+          </svg>
+          <span class="ml" style="top:40%;left:16%;color:var(--blue)">$\vec{v}_{BW}$</span>
+          <span class="ml" style="top:40%;left:50%;color:var(--gold)">$\vec{v}_{BS}$</span>
+          <span class="ml" style="top:46%;left:64%;color:var(--teal);font-size:10.5px">$\vec{v}_{WS}$</span>
+          <span class="ml" style="top:60%;left:40%;color:#888;font-size:10px">$\beta$</span>
+        </div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          Para $\vec{v}_{BS}$ apontar para o norte: $\sin\beta = v_{WS}/v_{BW} = 6/8 = 0{,}750$<br>
+          $\beta = 48{,}6°$ a oeste do norte<br>
+          $v_{BS} = \sqrt{8^2 - 6^2} = \sqrt{28} \approx 5{,}29\,\text{m/s}$ para o norte
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S5 EXEMPLO — AVIÃO COM VENTO ═══ -->
+<div class="slide" id="s5">
+  <div class="sh"><div class="sh-l"><span class="snum">05</span><span class="stitle">Exemplo — Avião com Vento Transversal</span></div><span class="sdiscip">Halliday §4.8</span></div>
+  <div class="sb cream" style="gap:8px;">
+    <div class="card outline" style="padding:9px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px">Enunciado</div>
+      <div class="body-text">Avião voa com $v_{AW} = 200\,\text{m/s}$ em relação ao ar. Vento sopra com $v_{WS} = 50{,}0\,\text{m/s}$ para leste em relação ao solo. Para o avião voar para o <strong>norte verdadeiro</strong> (em relação ao solo), <strong>(a)</strong> em que direção o piloto deve apontar o avião? <strong>(b)</strong> Qual é a velocidade de cruzeiro $v_{AS}$ em relação ao solo?</div>
+    </div>
+    <div class="two-col" style="flex:1;">
+      <div class="col">
+        <div class="section-label">Configuração Vetorial</div>
+        <div class="card body-text" style="line-height:1.72;">
+          Lei de composição: $\vec{v}_{AS} = \vec{v}_{AW} + \vec{v}_{WS}$<br>
+          Para $\vec{v}_{AS}$ apontar para o norte, a componente leste deve se anular:<br>
+          $v_{AW}\sin\theta = v_{WS}$<br>
+          onde $\theta$ é o ângulo a noroeste do norte.
+        </div>
+        <div class="fbox sm">
+          $\sin\theta = \dfrac{v_{WS}}{v_{AW}} = \dfrac{50{,}0}{200} = 0{,}250$
+        </div>
+        <div class="fbox sm" style="margin-top:5px;">
+          $\theta = \arcsin(0{,}250) = 14{,}5°$ a oeste do norte
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Velocidade de Cruzeiro e Generalização</div>
+        <div class="fbox sm">
+          $v_{AS} = v_{AW}\cos\theta = 200\cos(14{,}5°) \approx 194\,\text{m/s}$ (norte)
+        </div>
+        <div class="card teal-l body-text" style="margin-top:5px;line-height:1.72;">
+          <strong>Verificação:</strong><br>
+          Comp. leste: $v_{AW}\sin\theta - v_{WS} = 200\times0{,}250 - 50 = 0$ ✅<br>
+          Comp. norte: $v_{AW}\cos\theta = 194\,\text{m/s}$ ✅
+        </div>
+        <div class="card accent body-text">
+          <strong>Generalização — notação relacional:</strong><br>
+          $\vec{v}_{AB} = \vec{v}_{AC} + \vec{v}_{CB}$<br>
+          Os índices do meio se cancelam: $\underline{A}\overline{C}$ + $\underline{C}\overline{B}$ → $AB$.<br>
+          Esta regra se generaliza para qualquer número de referenciais.
+        </div>
+        <div class="card outline body-text" style="font-size:12px;">
+          Em 1D: $v_{AB} = v_{AC} + v_{CB}$ &nbsp;(escalares com sinal).<br>
+          Simetria antisimétrica: $v_{AB} = -v_{BA}$.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S6 REFERENCIAIS ACELERADOS (INTRODUÇÃO) ═══ -->
+<div class="slide" id="s6">
+  <div class="sh"><div class="sh-l"><span class="snum">06</span><span class="stitle">Referenciais Inerciais e Não-Inerciais</span></div><span class="sdiscip">Halliday §5.2 (antecipação)</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Referencial Inercial</div>
+        <div class="fbox" style="font-size:13.5px;">
+          $\vec{v}_{S'S} = \text{cte} \;\;\Rightarrow\;\; \vec{a}_{PS} = \vec{a}_{PS'}$
+          <span class="fl">aceleração medida é a mesma — leis de Newton válidas</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Definição formal:</strong> um referencial inercial é aquele em que uma partícula livre (sem forças) permanece em repouso ou em MRU. As leis de Newton têm a mesma forma em todos os referenciais inerciais.
+        </div>
+        <div class="card teal-l body-text">
+          <strong>Na prática:</strong> o solo terrestre é aproximadamente inercial para problemas mecânicos cotidianos (rotação terrestre gera acelerações de $\sim 0{,}03\,\text{m/s}^2$ — desprezíveis na maioria dos casos).
+        </div>
+        <div class="card accent body-text">
+          <strong>Exemplos inerciais:</strong> solo, vagão em MRU, avião em cruzeiro nivelado.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Referencial Não-Inercial (Acelerado)</div>
+        <div class="card red-l body-text" style="line-height:1.72;">
+          Se $S'$ acelera em relação a $S$ com $\vec{a}_{S'S}$, então:<br>
+          $$\vec{a}_{PS} = \vec{a}_{PS'} + \vec{a}_{S'S}$$
+          $\vec{a}_{PS'} \neq \vec{a}_{PS}$ — observadores concordam sobre forças reais, mas discordam sobre acelerações.
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          No ref. não-inercial, a 2ª Lei de Newton <em>na forma simples</em> $\vec{F}=m\vec{a}'$ não é válida. Aparecem <strong>forças fictícias (pseudo-forças)</strong>:<br>
+          $m\vec{a}_{PS'} = \vec{F}_{real} - m\vec{a}_{S'S}$
+        </div>
+        <div class="card body-text" style="line-height:1.72;">
+          <strong>Exemplos:</strong><br>
+          ✦ Ônibus freia: objetos "deslizam para frente" (força fictícia)<br>
+          ✦ Carrossel: força centrífuga (fictícia)<br>
+          ✦ Referencial girante da Terra: força de Coriolis
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S7 RESUMO ═══ -->
+<div class="slide" id="s7">
+  <div class="sh"><div class="sh-l"><span class="snum">07</span><span class="stitle">Quadro Resumo — Movimento Relativo</span></div><span class="sdiscip">2FIS073 · Aula 05</span></div>
+  <div class="sb white" style="padding:10px 22px;">
+    <table class="ptable" style="margin-bottom:10px;">
+      <thead><tr><th>Grandeza</th><th>Relação</th><th>Condição</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Posição</strong></td>
+          <td>$\vec{r}_{PS} = \vec{R}_{S'S} + \vec{r}_{PS'}$</td>
+          <td>Sempre válida</td>
+        </tr>
+        <tr>
+          <td><strong>Velocidade</strong></td>
+          <td>$\vec{v}_{PS} = \vec{v}_{PS'} + \vec{v}_{S'S}$</td>
+          <td>Sempre válida (Galileu)</td>
+        </tr>
+        <tr>
+          <td><strong>Aceleração (inercial)</strong></td>
+          <td>$\vec{a}_{PS} = \vec{a}_{PS'}$ &nbsp; se $\vec{v}_{S'S} = \text{cte}$</td>
+          <td>$S'$ inercial em relação a $S$</td>
+        </tr>
+        <tr>
+          <td><strong>Aceleração (geral)</strong></td>
+          <td>$\vec{a}_{PS} = \vec{a}_{PS'} + \vec{a}_{S'S}$</td>
+          <td>$S'$ acelera em relação a $S$</td>
+        </tr>
+        <tr>
+          <td><strong>Antisimetria</strong></td>
+          <td>$\vec{v}_{AB} = -\vec{v}_{BA}$</td>
+          <td>Sempre</td>
+        </tr>
+        <tr>
+          <td><strong>Encadeamento</strong></td>
+          <td>$\vec{v}_{AB} = \vec{v}_{AC} + \vec{v}_{CB}$</td>
+          <td>Qualquer número de refs.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card accent" style="padding:9px 16px;font-size:12.5px;line-height:1.65;">
+      📖 <strong>Leitura:</strong> Halliday Vol. 1, Cap. 4 §4.8 &nbsp;|&nbsp;
+      📝 <strong>Exercícios:</strong> Cap. 4 — problemas 57, 61, 65, 69 (Halliday)
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="slide" id="send">
+  <div class="bgrid"></div>
+  <div class="cc">
+    <div class="big">Dúvidas?</div>
+    <div class="sub">Velocidade e posição são conceitos relacionais — sempre defina seu referencial.</div>
+    <div class="boxes">
+      <div class="box"><strong>Próxima Aula</strong>19/03/2026 — Aula 06<br>Leis de Newton (1ª e 2ª)<br>(Halliday, Cap. 5)</div>
+      <div class="box"><strong>Exercícios</strong>Halliday Cap. 4:<br>57, 61, 65, 69</div>
+      <div class="box"><strong>Lista L1</strong>Google Classroom<br>Prazo: 09/04/2026</div>
+    </div>
+    <div class="foot">2FIS073 · AULA 05 · MOVIMENTO RELATIVO · PROF. DR. TIAGO DUTRA GALVÃO · UEL · 17.03.2026</div>
+  </div>
+</div>
+
+</div>
+<div class="controls">
+  <button class="btn" id="bp" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <div class="s-counter"><span class="cur" id="cn">1</span><span style="color:rgba(255,255,255,.25);font-size:11px;">/</span><span id="tn"></span></div>
+  <button class="btn" id="bn" onclick="go(1)">→</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide'),dc=document.getElementById('dots');
+let cur=0;const tot=slides.length;
+document.getElementById('tn').textContent=tot;
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dc.appendChild(d);}
+function goTo(i){slides[cur].classList.remove('active');dc.children[cur].classList.remove('active');
+cur=Math.max(0,Math.min(tot-1,i));slides[cur].classList.add('active');dc.children[cur].classList.add('active');
+document.getElementById('cn').textContent=cur+1;
+document.getElementById('bp').disabled=cur===0;document.getElementById('bn').disabled=cur===tot-1;}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1);}});
+goTo(0);
+</script>
+</body>
+</html>

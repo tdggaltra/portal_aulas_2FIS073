@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aula 02 — Vetores · 2FIS073</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{
+  --navy:#0d1b2a;--navy2:#152436;--gold:#c9a84c;--gold2:#f0d98a;
+  --teal:#1a6b5e;--teal-l:#e8f5f2;--blue:#2c4a7a;--blue-l:#e8eef8;
+  --red:#8b2012;--red-l:#fceaec;
+  --cream:#f8f5ee;--white:#fff;--text:#1e2d3d;--muted:#64748b;--border:#e2d9cc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:var(--text);font-size:12.5px;}
+.presentation{max-width:960px;margin:30px auto 110px;padding:0 16px;}
+
+/* ── Slide shell ── */
+.slide{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;position:relative;}
+.slide.active{display:flex;animation:sIn .3s ease;}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── Header ── */
+.sh{background:var(--navy);padding:9px 22px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.07);}
+.sh-l{display:flex;align-items:center;gap:10px;}
+.snum{background:var(--gold);color:var(--navy);font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:1px;}
+.stitle{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:600;}
+.sdiscip{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:rgba(255,255,255,.22);}
+
+/* ── Body ── */
+.sb{flex:1;overflow:hidden;padding:10px 22px 8px;display:flex;flex-direction:column;}
+.sb.cream{background:var(--cream);}
+.sb.white{background:#fff;}
+.sb.navy{background:var(--navy2);}
+
+/* ── Layout ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1;min-height:0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.col{display:flex;flex-direction:column;gap:6px;min-height:0;}
+
+/* ── Typography ── */
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:4px;flex-shrink:0;}
+.body-text{font-size:12.5px;line-height:1.62;}
+.small{font-size:11.5px;color:var(--muted);line-height:1.58;}
+
+/* ── Cards ── */
+.card{background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 6px rgba(13,27,42,.07);flex-shrink:0;}
+.card.teal-l{background:var(--teal-l);}
+.card.blue-l{background:var(--blue-l);}
+.card.red-l{background:var(--red-l);}
+.card.accent{border-left:3px solid var(--gold);}
+.card.outline{border:1.5px solid var(--border);box-shadow:none;}
+.card.dark{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);}
+
+/* ── Formula boxes ── */
+.fbox{background:var(--navy);color:var(--gold2);border-radius:8px;
+  padding:7px 14px;text-align:center;flex-shrink:0;}
+.fbox .fl{font-size:9px;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;
+  letter-spacing:1.5px;margin-top:3px;text-transform:uppercase;display:block;}
+.fbox.sm{padding:5px 12px;font-size:12px;}
+
+/* ── Diagram box — fixed height, SVG fills it ── */
+.dbox{position:relative;height:130px;border-radius:8px;background:#fff;
+  overflow:hidden;flex-shrink:0;}
+.dbox.cream{background:var(--cream);}
+.dbox svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+/* Math labels overlaid — absolute within .dbox */
+.ml{position:absolute;font-size:11.5px;line-height:1;pointer-events:none;color:var(--text);}
+
+/* ── Table ── */
+.ptable{width:100%;border-collapse:collapse;font-size:11.5px;}
+.ptable th{background:var(--navy);color:rgba(255,255,255,.72);padding:7px 11px;
+  text-align:left;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;}
+.ptable td{padding:6px 11px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.55;}
+.ptable tr:last-child td{border:none;}
+.ptable tr:nth-child(even) td{background:rgba(13,27,42,.025);}
+
+/* ── Tags ── */
+.tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.8px;
+  padding:2px 7px;border-radius:3px;text-transform:uppercase;}
+.tag.t{background:var(--teal);color:#fff;}
+.tag.b{background:var(--blue);color:#fff;}
+.tag.g{background:rgba(201,168,76,.18);color:#7a5e20;}
+
+/* ── Controls ── */
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;background:rgba(13,27,42,.93);
+  backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.35);border-radius:40px;
+  padding:8px 16px;z-index:1000;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.btn{background:none;border:none;color:rgba(255,255,255,.65);cursor:pointer;
+  font-size:20px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.btn:hover{background:rgba(201,168,76,.2);color:var(--gold);}
+.btn:disabled{opacity:.3;cursor:default;}
+.s-counter{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);min-width:48px;text-align:center;}
+.s-counter .cur{color:var(--gold);font-size:15px;}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s;}
+.dot.active{background:var(--gold);transform:scale(1.5);}
+
+/* ── Cover ── */
+#s1{background:var(--navy);align-items:center;justify-content:center;text-align:center;}
+#s1 .bgrid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.05)1px,transparent 1px),
+  linear-gradient(90deg,rgba(201,168,76,.05)1px,transparent 1px);background-size:48px 48px;}
+#s1 .glow{position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(201,168,76,.12),transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);}
+#s1 .cc{position:relative;z-index:2;padding:28px;}
+#s1 .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+#s1 h1{font-family:'Playfair Display',serif;font-size:58px;color:#fff;line-height:1.05;margin-bottom:8px;}
+#s1 h1 em{color:var(--gold);font-style:normal;}
+#s1 .ref{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);margin-bottom:26px;letter-spacing:2px;}
+#s1 .bar{width:36px;height:2px;background:var(--gold);margin:0 auto 24px;}
+#s1 .meta{display:flex;gap:32px;justify-content:center;}
+#s1 .mi .lb{font-size:8.5px;letter-spacing:2px;color:var(--gold);font-family:'JetBrains Mono',monospace;text-transform:uppercase;display:block;margin-bottom:2px;}
+#s1 .mi .vl{font-size:12.5px;color:rgba(255,255,255,.8);font-weight:600;}
+#s1 .stag{position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.16);}
+
+/* ── Closing ── */
+#send{background:var(--navy);align-items:center;justify-content:center;flex-direction:column;}
+#send .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04)1px,transparent 1px);background-size:56px 56px;}
+#send .cc{position:relative;z-index:2;text-align:center;padding:28px 48px;}
+#send .big{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);margin-bottom:7px;}
+#send .sub{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:24px;}
+#send .boxes{display:flex;gap:12px;justify-content:center;margin-bottom:20px;}
+#send .box{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:9px;padding:12px 16px;font-size:12px;color:rgba(255,255,255,.7);text-align:left;min-width:170px;}
+#send .box strong{color:var(--gold);display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+#send .foot{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.14);letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="presentation">
+
+<!-- ═══ S1 CAPA ═══ -->
+<div class="slide active" id="s1">
+  <div class="bgrid"></div><div class="glow"></div>
+  <div class="stag">2FIS073 · AULA 02 · 05.03.2026</div>
+  <div class="cc">
+    <div class="ey">Unidade 1 — Cinemática &nbsp;·&nbsp; Cap. 3 Halliday</div>
+    <h1><em>Vetores</em></h1>
+    <div class="ref">FÍSICA BÁSICA I &nbsp;·&nbsp; 2FIS073 &nbsp;·&nbsp; 2026.1</div>
+    <div class="bar"></div>
+    <div class="meta">
+      <div class="mi"><span class="lb">Aula</span><span class="vl">02 — 05/03/2026</span></div>
+      <div class="mi"><span class="lb">Referência</span><span class="vl">Halliday Vol. 1, Cap. 3</span></div>
+      <div class="mi"><span class="lb">Professor</span><span class="vl">Prof. Dr. Tiago Dutra Galvão</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2 ESCALARES E VETORIAIS ═══ -->
+<div class="slide" id="s2">
+  <div class="sh"><div class="sh-l"><span class="snum">02</span><span class="stitle">Grandezas Escalares e Vetoriais</span></div><span class="sdiscip">Halliday §3.1–3.2</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label" style="color:var(--blue)">Grandeza Escalar</div>
+        <div class="card blue-l body-text">Completamente determinada por um número real e uma unidade. <strong>Sem direção associada.</strong></div>
+        <div class="card outline" style="font-size:12px;line-height:1.78;">
+          Temperatura: $T = 300\,\text{K}$<br>
+          Massa: $m = 5{,}00\,\text{kg}$<br>
+          Energia cinética: $K = \frac{1}{2}mv^2$<br>
+          Trabalho: $W = \vec{F}\cdot\vec{d}$ &nbsp;<span class="tag g">resultado escalar</span><br>
+          Tempo: $t = 3{,}50\,\text{s}$
+        </div>
+        <div class="card accent body-text">Escalares obedecem à álgebra real: $m_1+m_2=m_2+m_1$.</div>
+        <div class="fbox sm">$|\vec{A}| \equiv A \geq 0$ &nbsp; — módulo de um vetor é escalar não-negativo</div>
+      </div>
+      <div class="col">
+        <div class="section-label" style="color:var(--teal)">Grandeza Vetorial</div>
+        <div class="card teal-l body-text">Determinada por <em>módulo</em>, <em>direção</em> e <em>sentido</em>. Representada por uma seta orientada no espaço.</div>
+        <div class="card outline" style="font-size:12px;line-height:1.78;">
+          Deslocamento: $\vec{d}$ &nbsp;[m]<br>
+          Velocidade: $\vec{v}$ &nbsp;[m/s]<br>
+          Aceleração: $\vec{a}$ &nbsp;[m/s²]<br>
+          Força: $\vec{F}$ &nbsp;[N]<br>
+          Momento linear: $\vec{p} = m\vec{v}$ &nbsp;[kg·m/s]
+        </div>
+        <div class="card accent body-text"><strong>Notação:</strong> $\vec{A}$ (seta) ou $\mathbf{A}$ (negrito). O <em>vetor nulo</em> tem $|\vec{0}|=0$, sem direção definida.</div>
+        <div class="card body-text"><strong>Vetor unitário:</strong> $\hat{A} = \vec{A}/|\vec{A}|$, &nbsp;$|\hat{A}|=1$ (adimensional — só indica direção).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S3 REPRESENTAÇÃO GEOMÉTRICA ═══ -->
+<div class="slide" id="s3">
+  <div class="sh"><div class="sh-l"><span class="snum">03</span><span class="stitle">Representação Geométrica e Igualdade de Vetores</span></div><span class="sdiscip">Halliday §3.2</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Anatomia de um Vetor</div>
+        <div class="dbox cream">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="a1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#0d1b2a"/></marker>
+              <marker id="a2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- Vetor A -->
+            <line x1="30" y1="76" x2="240" y2="22" stroke="#0d1b2a" stroke-width="2.8" marker-end="url(#a1)"/>
+            <!-- Projeções tracejadas -->
+            <line x1="30" y1="76" x2="240" y2="76" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="240" y1="22" x2="240" y2="76" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <!-- Ângulo theta -->
+            <path d="M 80,76 A 50,50 0 0 1 66,53" fill="none" stroke="#888" stroke-width="1.4"/>
+            <!-- Pontos -->
+            <circle cx="30" cy="76" r="4" fill="#0d1b2a"/>
+            <circle cx="240" cy="22" r="4" fill="#1a6b5e"/>
+            <!-- Ângulo reto no pé da perpendicular -->
+            <rect x="229" y="65" width="11" height="11" fill="none" stroke="#aaa" stroke-width="1"/>
+          </svg>
+          <span class="ml" style="top:30%;left:40%">$\vec{A}$</span>
+          <span class="ml" style="top:80%;left:47%;color:var(--gold)">$|\vec{A}|\cos\theta$</span>
+          <span class="ml" style="top:38%;left:82%;color:var(--gold)">$|\vec{A}|\sin\theta$</span>
+          <span class="ml" style="top:62%;left:17%;color:#888">$\theta$</span>
+          <span class="ml" style="top:76%;left:5%;color:#555;font-size:10px">cauda</span>
+          <span class="ml" style="top:5%;left:77%;color:var(--teal);font-size:10px">ponta</span>
+        </div>
+        <div class="card outline body-text">
+          <strong>Direção:</strong> reta que contém o vetor. &nbsp;<strong>Sentido:</strong> indicado pela ponta.<br>
+          <strong>Vetores livres:</strong> podem ser transladados — vetores com mesmo módulo, direção e sentido são iguais independente de sua posição.
+        </div>
+        <div class="card accent body-text">
+          <strong>Vetor oposto:</strong> $-\vec{A}$ tem mesmo módulo, mesma direção, sentido contrário.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Igualdade de Vetores e Vetor Unitário</div>
+        <div class="card teal-l body-text">
+          <strong>Dois vetores são iguais</strong> $\iff$ mesmo módulo <em>e</em> mesma direção <em>e</em> mesmo sentido:<br>
+          $\vec{A} = \vec{B} \iff |\vec{A}|=|\vec{B}|\ \text{e}\ \hat{A}=\hat{B}$
+        </div>
+        <div class="fbox">
+          $\hat{A} = \dfrac{\vec{A}}{|\vec{A}|} \qquad |\hat{A}| = 1$
+          <span class="fl">vetor unitário — módulo 1, adimensional</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          Os vetores unitários cartesianos $\hat{i}$, $\hat{j}$, $\hat{k}$ apontam nos sentidos $+x$, $+y$, $+z$.<br>
+          Propriedades: $|\hat{i}|=|\hat{j}|=|\hat{k}|=1$ e $\hat{i}\perp\hat{j}\perp\hat{k}$ (mutuamente perpendiculares).
+        </div>
+        <div class="card body-text">
+          Qualquer vetor 2D: $\vec{A} = A_x\hat{i} + A_y\hat{j}$, onde $A_x = |\vec{A}|\cos\theta$ e $A_y = |\vec{A}|\sin\theta$.
+        </div>
+        <div class="card accent body-text">
+          $A = |\vec{A}| = \sqrt{A_x^2+A_y^2}$ &nbsp; (Teorema de Pitágoras).<br>
+          $\theta = \arctan(A_y/A_x)$ — atenção ao quadrante!
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S4 SOMA VETORIAL ═══ -->
+<div class="slide" id="s4">
+  <div class="sh"><div class="sh-l"><span class="snum">04</span><span class="stitle">Adição de Vetores — Métodos Gráficos</span></div><span class="sdiscip">Halliday §3.3–3.4</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Método Ponta-a-Cauda (Triângulo)</div>
+        <div class="dbox">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="tnv" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#0d1b2a"/></marker>
+              <marker id="ttl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6b5e"/></marker>
+              <marker id="tgd" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#c9a84c"/></marker>
+            </defs>
+            <line x1="25" y1="78" x2="145" y2="42" stroke="#0d1b2a" stroke-width="2.5" marker-end="url(#tnv)"/>
+            <line x1="145" y1="42" x2="265" y2="18" stroke="#1a6b5e" stroke-width="2.5" marker-end="url(#ttl)"/>
+            <line x1="25" y1="78" x2="261" y2="20" stroke="#c9a84c" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#tgd)"/>
+            <circle cx="25" cy="78" r="4" fill="#0d1b2a"/>
+            <circle cx="145" cy="42" r="3.5" fill="#1a6b5e"/>
+          </svg>
+          <span class="ml" style="top:45%;left:25%">$\vec{A}$</span>
+          <span class="ml" style="top:18%;left:58%;color:var(--teal)">$\vec{B}$</span>
+          <span class="ml" style="top:65%;left:50%;color:var(--gold)">$\vec{R}=\vec{A}+\vec{B}$</span>
+        </div>
+        <div class="card outline body-text">Cauda de $\vec{B}$ na ponta de $\vec{A}$. A resultante $\vec{R}$ vai da cauda de $\vec{A}$ à ponta de $\vec{B}$.</div>
+        <div class="fbox sm">$\vec{R} = \vec{A}+\vec{B} = \vec{B}+\vec{A}$ &nbsp;&nbsp; (comutativa)</div>
+        <div class="fbox sm">$(\vec{A}+\vec{B})+\vec{C} = \vec{A}+(\vec{B}+\vec{C})$ &nbsp;&nbsp; (associativa)</div>
+      </div>
+      <div class="col">
+        <div class="section-label">Paralelogramo &amp; Subtração</div>
+        <div class="dbox">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="pnv" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#0d1b2a"/></marker>
+              <marker id="ptl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6b5e"/></marker>
+              <marker id="pgd" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- paralelogramo tracejado -->
+            <line x1="155" y1="62" x2="265" y2="32" stroke="#ccc" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="110" y1="32" x2="265" y2="32" stroke="#ccc" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <!-- A e B da mesma origem -->
+            <line x1="40" y1="72" x2="153" y2="63" stroke="#0d1b2a" stroke-width="2.5" marker-end="url(#pnv)"/>
+            <line x1="40" y1="72" x2="108" y2="34" stroke="#1a6b5e" stroke-width="2.5" marker-end="url(#ptl)"/>
+            <!-- diagonal = R -->
+            <line x1="40" y1="72" x2="262" y2="33" stroke="#c9a84c" stroke-width="2.5" marker-end="url(#pgd)"/>
+            <circle cx="40" cy="72" r="4" fill="#333"/>
+          </svg>
+          <span class="ml" style="top:70%;left:35%">$\vec{A}$</span>
+          <span class="ml" style="top:28%;left:20%;color:var(--teal)">$\vec{B}$</span>
+          <span class="ml" style="top:20%;left:56%;color:var(--gold)">$\vec{R}=\vec{A}+\vec{B}$</span>
+        </div>
+        <div class="card outline body-text">Cauda de $\vec{A}$ e $\vec{B}$ no mesmo ponto. $\vec{R}$ é a diagonal do paralelogramo formado.</div>
+        <div class="section-label" style="margin-top:4px">Subtração</div>
+        <div class="fbox sm">$\vec{A}-\vec{B} \;\equiv\; \vec{A}+(-\vec{B})$</div>
+        <div class="card body-text">$-\vec{B}$: mesmo módulo, mesma direção, sentido oposto. <br>Subtração <strong>não é comutativa:</strong> $\vec{A}-\vec{B}\neq\vec{B}-\vec{A}$ em geral.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S5 COMPONENTES CARTESIANAS ═══ -->
+<div class="slide" id="s5">
+  <div class="sh"><div class="sh-l"><span class="snum">05</span><span class="stitle">Componentes Cartesianas e Soma Analítica</span></div><span class="sdiscip">Halliday §3.5–3.6</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Decomposição em $\hat{i}$, $\hat{j}$, $\hat{k}$</div>
+        <div class="dbox cream">
+          <svg viewBox="0 0 270 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="cax" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker>
+              <marker id="cnv" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d1b2a"/></marker>
+              <marker id="ctx" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="cbl" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2c4a7a"/></marker>
+            </defs>
+            <!-- Eixos -->
+            <line x1="30" y1="75" x2="245" y2="75" stroke="#aaa" stroke-width="1.4" marker-end="url(#cax)"/>
+            <line x1="30" y1="75" x2="30" y2="10" stroke="#aaa" stroke-width="1.4" marker-end="url(#cax)"/>
+            <!-- Vetor A -->
+            <line x1="30" y1="75" x2="195" y2="18" stroke="#0d1b2a" stroke-width="2.8" marker-end="url(#cnv)"/>
+            <!-- Ax (proj x) -->
+            <line x1="30" y1="75" x2="195" y2="75" stroke="#1a6b5e" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#ctx)"/>
+            <!-- Ay (proj y) -->
+            <line x1="195" y1="75" x2="195" y2="18" stroke="#2c4a7a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#cbl)"/>
+            <!-- ângulo theta -->
+            <path d="M 80,75 A 50,50 0 0 1 64,50" fill="none" stroke="#888" stroke-width="1.4"/>
+            <!-- ângulo reto -->
+            <rect x="184" y="64" width="11" height="11" fill="none" stroke="#aaa" stroke-width="1"/>
+            <circle cx="30" cy="75" r="4" fill="#0d1b2a"/>
+          </svg>
+          <span class="ml" style="top:25%;left:45%">$\vec{A}$</span>
+          <span class="ml" style="top:82%;left:48%;color:var(--teal)">$A_x\!=\!A\cos\theta$</span>
+          <span class="ml" style="top:42%;left:73%;color:var(--blue)">$A_y\!=\!A\sin\theta$</span>
+          <span class="ml" style="top:58%;left:18%;color:#888">$\theta$</span>
+          <span class="ml" style="top:3%;left:2%;color:#888;font-size:10px">$y$</span>
+          <span class="ml" style="top:82%;left:90%;color:#888;font-size:10px">$x$</span>
+        </div>
+        <div class="card body-text">
+          Soma por componentes: se $\vec{R}=\vec{A}+\vec{B}$, então<br>
+          $R_x = A_x+B_x$ &nbsp; $R_y = A_y+B_y$ &nbsp; $R_z = A_z+B_z$
+        </div>
+        <div class="card red-l body-text"><strong>Atenção:</strong> $|\vec{A}+\vec{B}| \neq A+B$ em geral. Nunca some módulos diretamente!</div>
+      </div>
+      <div class="col">
+        <div class="section-label">Relações Fundamentais — 3D</div>
+        <div class="fbox">
+          $\vec{A} = A_x\,\hat{i} + A_y\,\hat{j} + A_z\,\hat{k}$
+          <span class="fl">forma componente em 3 dimensões</span>
+        </div>
+        <div class="fbox">
+          $A = |\vec{A}| = \sqrt{A_x^2 + A_y^2 + A_z^2}$
+          <span class="fl">módulo — Pitágoras generalizado</span>
+        </div>
+        <div class="fbox sm">$\theta = \arctan\!\left(\dfrac{A_y}{A_x}\right)$ &nbsp; (atenção ao quadrante!)</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Base ortonormal $\hat{i}$, $\hat{j}$, $\hat{k}$:</strong><br>
+          $|\hat{i}|=|\hat{j}|=|\hat{k}|=1$ &nbsp;|&nbsp; $\hat{i}\perp\hat{j}$, $\hat{j}\perp\hat{k}$, $\hat{k}\perp\hat{i}$<br>
+          $\hat{i}\cdot\hat{j}=\hat{i}\cdot\hat{k}=\hat{j}\cdot\hat{k}=0$
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S6 EXEMPLO SOMA ANALÍTICA ═══ -->
+<div class="slide" id="s6">
+  <div class="sh"><div class="sh-l"><span class="snum">06</span><span class="stitle">Exemplo — Soma Analítica de Vetores</span></div><span class="sdiscip">Halliday §3.5</span></div>
+  <div class="sb navy" style="gap:9px;">
+    <div class="card dark" style="padding:10px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Enunciado</div>
+      <div style="font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.65;">
+        Explorador percorre $\vec{A}$: $22{,}0\,\text{m}$ a $\theta_A = 47{,}0°$ acima do eixo $+x$, depois $\vec{B}$: $47{,}0\,\text{m}$ a $\theta_B = -60{,}0°$ abaixo do eixo $+x$.
+        <strong style="color:var(--gold);">Determine $\vec{R} = \vec{A}+\vec{B}$: módulo e direção.</strong>
+      </div>
+    </div>
+    <div class="three-col">
+      <div class="card">
+        <div class="section-label">Componentes de $\vec{A}$</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $A_x = 22{,}0\cos 47° = 15{,}0\,\text{m}$<br>
+          $A_y = 22{,}0\sin 47° = 16{,}1\,\text{m}$
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Componentes de $\vec{B}$</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $B_x = 47{,}0\cos(-60°) = +23{,}5\,\text{m}$<br>
+          $B_y = 47{,}0\sin(-60°) = -40{,}7\,\text{m}$
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Resultante $\vec{R}$</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $R_x = 15{,}0+23{,}5 = 38{,}5\,\text{m}$<br>
+          $R_y = 16{,}1-40{,}7 = -24{,}6\,\text{m}$
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="fbox">$R = \sqrt{38{,}5^2+24{,}6^2} = \sqrt{1482+605} \approx 45{,}7\,\text{m}$<span class="fl">módulo</span></div>
+      <div class="fbox">$\theta = \arctan(-24{,}6/38{,}5) = -32{,}6°$<span class="fl">ângulo abaixo do eixo $+x$ (4.º quadrante)</span></div>
+    </div>
+    <div style="background:rgba(26,107,94,.25);border-radius:7px;padding:8px 14px;font-size:12.5px;color:rgba(255,255,255,.82);">
+      ✅ &nbsp;$\vec{R} \approx 45{,}7\,\text{m}$ a $32{,}6°$ abaixo do leste (4.º quadrante) &nbsp;—&nbsp;
+      $\vec{R} = 38{,}5\,\hat{i} - 24{,}6\,\hat{j}$ &nbsp;m
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S7 PRODUTO ESCALAR ═══ -->
+<div class="slide" id="s7">
+  <div class="sh"><div class="sh-l"><span class="snum">07</span><span class="stitle">Produto Escalar (Dot Product) — Definição e Propriedades</span></div><span class="sdiscip">Halliday §3.7</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Definição Geométrica</div>
+        <div class="dbox">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="dnv" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#0d1b2a"/></marker>
+              <marker id="dtl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6b5e"/></marker>
+              <marker id="dgd" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#c9a84c"/></marker>
+            </defs>
+            <!-- A -->
+            <line x1="40" y1="75" x2="185" y2="22" stroke="#0d1b2a" stroke-width="2.5" marker-end="url(#dnv)"/>
+            <!-- B -->
+            <line x1="40" y1="75" x2="270" y2="68" stroke="#1a6b5e" stroke-width="2.5" marker-end="url(#dtl)"/>
+            <!-- perpendicular de A a B -->
+            <line x1="185" y1="22" x2="173" y2="67" stroke="#ddd" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <!-- Projeção (A cos phi) -->
+            <line x1="40" y1="75" x2="171" y2="68" stroke="#c9a84c" stroke-width="2.5" marker-end="url(#dgd)"/>
+            <!-- ângulo phi -->
+            <path d="M 95,75 A 55,55 0 0 1 80,46" fill="none" stroke="#888" stroke-width="1.4"/>
+            <circle cx="40" cy="75" r="4" fill="#333"/>
+          </svg>
+          <span class="ml" style="top:18%;left:38%">$\vec{A}$</span>
+          <span class="ml" style="top:70%;left:72%;color:var(--teal)">$\vec{B}$</span>
+          <span class="ml" style="top:75%;left:36%;color:var(--gold)">$A\cos\varphi$</span>
+          <span class="ml" style="top:52%;left:22%;color:#888">$\varphi$</span>
+        </div>
+        <div class="fbox" style="font-size:15px;">
+          $\vec{A}\cdot\vec{B} = AB\cos\varphi$
+          <span class="fl">resultado escalar &nbsp;|&nbsp; $0\leq\varphi\leq\pi$</span>
+        </div>
+        <div class="card outline body-text">Interpretação: módulo de $\vec{A}$ × projeção escalar de $\vec{A}$ sobre $\vec{B}$ (= $A\cos\varphi$).</div>
+      </div>
+      <div class="col">
+        <div class="section-label">Forma Componente e Casos Especiais</div>
+        <div class="fbox">
+          $\vec{A}\cdot\vec{B} = A_xB_x + A_yB_y + A_zB_z$
+          <span class="fl">deriva de $\hat{i}\cdot\hat{j}=0$, $\hat{i}\cdot\hat{i}=1$ etc.</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Base ortonormal:</strong> $\hat{i}\cdot\hat{i}=\hat{j}\cdot\hat{j}=\hat{k}\cdot\hat{k}=1$<br>
+          $\hat{i}\cdot\hat{j}=\hat{i}\cdot\hat{k}=\hat{j}\cdot\hat{k}=0$
+        </div>
+        <div class="card teal-l body-text" style="line-height:1.72;">
+          <strong>Casos especiais:</strong><br>
+          $\varphi=0°$: $\vec{A}\cdot\vec{B}=AB$ (vetores paralelos, máximo)<br>
+          $\varphi=90°$: $\vec{A}\cdot\vec{B}=0$ (vetores perpendiculares)<br>
+          $\varphi=180°$: $\vec{A}\cdot\vec{B}=-AB$ (antiparalelos, mínimo)
+        </div>
+        <div class="card accent body-text">
+          <strong>Comutativo:</strong> $\vec{A}\cdot\vec{B}=\vec{B}\cdot\vec{A}$<br>
+          <strong>Aplicação:</strong> Trabalho $W = \vec{F}\cdot\Delta\vec{r} = F\,\Delta r\cos\theta$
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S8 PRODUTO VETORIAL ═══ -->
+<div class="slide" id="s8">
+  <div class="sh"><div class="sh-l"><span class="snum">08</span><span class="stitle">Produto Vetorial (Cross Product) — Definição e Cálculo</span></div><span class="sdiscip">Halliday §3.8</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Definição Geométrica</div>
+        <div class="dbox cream">
+          <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="pvnv" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#0d1b2a"/></marker>
+              <marker id="pvtl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6b5e"/></marker>
+              <marker id="pvrd" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#8b2012"/></marker>
+            </defs>
+            <!-- Paralelogramo sombreado -->
+            <polygon points="60,78 188,60 235,22 107,40" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.4)" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- A -->
+            <line x1="60" y1="78" x2="185" y2="61" stroke="#0d1b2a" stroke-width="2.5" marker-end="url(#pvnv)"/>
+            <!-- B -->
+            <line x1="60" y1="78" x2="105" y2="42" stroke="#1a6b5e" stroke-width="2.5" marker-end="url(#pvtl)"/>
+            <!-- C = AxB (vertical, para cima) -->
+            <line x1="60" y1="78" x2="60" y2="10" stroke="#8b2012" stroke-width="2.5" marker-end="url(#pvrd)"/>
+            <!-- ângulo phi -->
+            <path d="M 100,78 A 40,40 0 0 1 88,52" fill="none" stroke="#888" stroke-width="1.4"/>
+            <circle cx="60" cy="78" r="4" fill="#333"/>
+            <text x="165" y="45" font-family="serif" font-size="10" fill="#9a7000" font-style="italic">Área = AB sin φ</text>
+          </svg>
+          <span class="ml" style="top:65%;left:52%">$\vec{A}$</span>
+          <span class="ml" style="top:35%;left:28%;color:var(--teal)">$\vec{B}$</span>
+          <span class="ml" style="top:3%;left:12%;color:var(--red)">$\vec{C}=\vec{A}\times\vec{B}$</span>
+          <span class="ml" style="top:68%;left:27%;color:#888">$\varphi$</span>
+        </div>
+        <div class="fbox">
+          $|\vec{C}| = AB\sin\varphi$
+          <span class="fl">módulo = área do paralelogramo</span>
+        </div>
+        <div class="card outline body-text"><strong>Regra da mão direita:</strong> dobrar dedos de $\vec{A}$ para $\vec{B}$; o polegar indica o sentido de $\vec{C} = \vec{A}\times\vec{B}$.</div>
+      </div>
+      <div class="col">
+        <div class="section-label">Cálculo por Determinante e Propriedades</div>
+        <div class="fbox" style="font-size:13.5px;">
+          $$\vec{A}\times\vec{B} = \begin{vmatrix}\hat{i}&\hat{j}&\hat{k}\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}$$
+        </div>
+        <div class="fbox sm">$(A_yB_z-A_zB_y)\hat{i}-(A_xB_z-A_zB_x)\hat{j}+(A_xB_y-A_yB_x)\hat{k}$</div>
+        <div class="card teal-l body-text" style="line-height:1.72;">
+          <strong>Base:</strong> $\hat{i}\times\hat{j}=\hat{k}$, &nbsp;$\hat{j}\times\hat{k}=\hat{i}$, &nbsp;$\hat{k}\times\hat{i}=\hat{j}$<br>
+          $\hat{i}\times\hat{i}=\hat{j}\times\hat{j}=\hat{k}\times\hat{k}=\vec{0}$
+        </div>
+        <div class="card red-l body-text">
+          <strong>Anticomutativo (não-comutativo!):</strong> $\vec{A}\times\vec{B} = -\,\vec{B}\times\vec{A}$<br>
+          A ordem dos fatores altera o sentido do resultado.
+        </div>
+        <div class="card accent body-text">Aplicações: torque $\vec{\tau}=\vec{r}\times\vec{F}$; &nbsp;momento angular $\vec{L}=\vec{r}\times\vec{p}$; &nbsp;força magnética $\vec{F}=q\vec{v}\times\vec{B}$.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S9 EXEMPLO PRODUTO VETORIAL ═══ -->
+<div class="slide" id="s9">
+  <div class="sh"><div class="sh-l"><span class="snum">09</span><span class="stitle">Exemplo — Produto Vetorial e Verificação da Perpendicularidade</span></div><span class="sdiscip">Halliday §3.8</span></div>
+  <div class="sb navy" style="gap:9px;">
+    <div class="card dark" style="padding:10px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px">Enunciado</div>
+      <div style="font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.6;">
+        Dados $\vec{A} = 3\hat{i} - 4\hat{j} + 2\hat{k}$ e $\vec{B} = -\hat{i} + 2\hat{j} + 5\hat{k}$.
+        <strong style="color:var(--gold);">Calcule $\vec{C}=\vec{A}\times\vec{B}$ e verifique que $\vec{C}\perp\vec{A}$ e $\vec{C}\perp\vec{B}$ (via produto escalar).</strong>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:10px;">
+      <div class="card">
+        <div class="section-label">Cálculo via Determinante</div>
+        <div style="font-size:12.5px;line-height:1.9;">
+          $C_x = A_yB_z - A_zB_y = (-4)(5)-(2)(2) = -20-4 = -24$<br>
+          $C_y = -(A_xB_z - A_zB_x) = -[(3)(5)-(2)(-1)] = -[15+2] = -17$<br>
+          $C_z = A_xB_y - A_yB_x = (3)(2)-(-4)(-1) = 6-4 = +2$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$\vec{C} = -24\,\hat{i} - 17\,\hat{j} + 2\,\hat{k}$</div>
+      </div>
+      <div class="card">
+        <div class="section-label">Verificação de $\vec{C}\perp\vec{A}$ e $\vec{C}\perp\vec{B}$</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $\vec{C}\cdot\vec{A} = (-24)(3)+(-17)(-4)+(2)(2)$<br>
+          $= -72+68+4 = 0$ ✅<br><br>
+          $\vec{C}\cdot\vec{B} = (-24)(-1)+(-17)(2)+(2)(5)$<br>
+          $= 24-34+10 = 0$ ✅
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="fbox sm">$|\vec{C}| = \sqrt{576+289+4} = \sqrt{869} \approx 29{,}5$ &nbsp;(área do paralelogramo)</div>
+      <div style="background:rgba(26,107,94,.22);border-radius:7px;padding:8px 14px;font-size:12px;color:rgba(255,255,255,.78);display:flex;align-items:center;">
+        $\vec{A}\times\vec{B}$ é sempre perpendicular a ambos $\vec{A}$ e $\vec{B}$ — este teste confirma o cálculo.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S10 RESUMO ═══ -->
+<div class="slide" id="s10">
+  <div class="sh"><div class="sh-l"><span class="snum">10</span><span class="stitle">Quadro Resumo — Vetores</span></div><span class="sdiscip">2FIS073 · Aula 02</span></div>
+  <div class="sb white" style="padding:10px 22px;">
+    <table class="ptable" style="margin-bottom:10px;">
+      <thead><tr><th>Operação</th><th>Definição / Fórmula</th><th>Resultado</th><th>Aplicação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Módulo</strong></td><td>$A=\sqrt{A_x^2+A_y^2+A_z^2}$</td><td><span class="tag g">Escalar ≥ 0</span></td><td>Intensidade de $\vec{A}$</td></tr>
+        <tr><td><strong>Vetor unitário</strong></td><td>$\hat{A}=\vec{A}/|\vec{A}|$, $|\hat{A}|=1$</td><td><span class="tag b">Vetor adim.</span></td><td>Especificar direção</td></tr>
+        <tr><td><strong>Soma analítica</strong></td><td>$R_i = A_i+B_i$ (por componente)</td><td><span class="tag b">Vetor</span></td><td>Resultante de forças, deslocamentos</td></tr>
+        <tr><td><strong>Prod. Escalar</strong></td><td>$\vec{A}\cdot\vec{B}=AB\cos\varphi=A_xB_x+A_yB_y+A_zB_z$</td><td><span class="tag g">Escalar</span></td><td>Trabalho: $W=\vec{F}\cdot\Delta\vec{r}$</td></tr>
+        <tr><td><strong>Prod. Vetorial</strong></td><td>$|\vec{A}\times\vec{B}|=AB\sin\varphi$; &nbsp;$\vec{A}\times\vec{B}=-\vec{B}\times\vec{A}$</td><td><span class="tag t">Vetor ⊥</span></td><td>Torque: $\vec{\tau}=\vec{r}\times\vec{F}$</td></tr>
+      </tbody>
+    </table>
+    <div class="card accent" style="padding:9px 16px;font-size:12.5px;line-height:1.65;">
+      📖 <strong>Leitura:</strong> Halliday Vol. 1, Cap. 3, §3.1–3.9 &nbsp;|&nbsp;
+      📝 <strong>Exercícios:</strong> Cap. 3 — problemas 3, 7, 13, 21, 31, 35, 41
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CLOSING ═══ -->
+<div class="slide" id="send">
+  <div class="bgrid"></div>
+  <div class="cc">
+    <div class="big">Dúvidas?</div>
+    <div class="sub">Vetores são a linguagem matemática de toda a Física — sua fluência aqui é indispensável.</div>
+    <div class="boxes">
+      <div class="box"><strong>Próxima Aula</strong>10/03/2026 — Aula 03<br>Cinemática em 1D<br>(Halliday, Cap. 2)</div>
+      <div class="box"><strong>Exercícios</strong>Halliday Cap. 3:<br>3, 7, 13, 21, 31, 35, 41</div>
+      <div class="box"><strong>Leitura</strong>Halliday Vol.1<br>Cap. 3, §3.1–3.9</div>
+    </div>
+    <div class="foot">2FIS073 · AULA 02 · VETORES · PROF. DR. TIAGO DUTRA GALVÃO · UEL · 05.03.2026</div>
+  </div>
+</div>
+
+</div>
+<div class="controls">
+  <button class="btn" id="bp" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <div class="s-counter"><span class="cur" id="cn">1</span><span style="color:rgba(255,255,255,.25);font-size:11px;">/</span><span id="tn"></span></div>
+  <button class="btn" id="bn" onclick="go(1)">→</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide'),dc=document.getElementById('dots');
+let cur=0;const tot=slides.length;
+document.getElementById('tn').textContent=tot;
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dc.appendChild(d);}
+function goTo(i){slides[cur].classList.remove('active');dc.children[cur].classList.remove('active');
+cur=Math.max(0,Math.min(tot-1,i));slides[cur].classList.add('active');dc.children[cur].classList.add('active');
+document.getElementById('cn').textContent=cur+1;
+document.getElementById('bp').disabled=cur===0;document.getElementById('bn').disabled=cur===tot-1;}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1);}});
+goTo(0);
+</script>
+</body>
+</html>

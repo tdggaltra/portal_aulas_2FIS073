@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Aula 03 — Cinemática 1D · 2FIS073</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root{
+  --navy:#0d1b2a;--navy2:#152436;--gold:#c9a84c;--gold2:#f0d98a;
+  --teal:#1a6b5e;--teal-l:#e8f5f2;--blue:#2c4a7a;--blue-l:#e8eef8;
+  --red:#8b2012;--red-l:#fceaec;
+  --cream:#f8f5ee;--white:#fff;--text:#1e2d3d;--muted:#64748b;--border:#e2d9cc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:#1a1a1a;color:var(--text);font-size:12.5px;}
+.presentation{max-width:960px;margin:30px auto 110px;padding:0 16px;}
+.slide{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;position:relative;}
+.slide.active{display:flex;animation:sIn .3s ease;}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh{background:var(--navy);padding:9px 22px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.07);}
+.sh-l{display:flex;align-items:center;gap:10px;}
+.snum{background:var(--gold);color:var(--navy);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:1px;}
+.stitle{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:600;}
+.sdiscip{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:rgba(255,255,255,.22);}
+.sb{flex:1;overflow:hidden;padding:10px 22px 8px;display:flex;flex-direction:column;}
+.sb.cream{background:var(--cream);}
+.sb.white{background:#fff;}
+.sb.navy{background:var(--navy2);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1;min-height:0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.col{display:flex;flex-direction:column;gap:6px;min-height:0;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;flex-shrink:0;}
+.body-text{font-size:12.5px;line-height:1.62;}
+.small{font-size:11.5px;color:var(--muted);line-height:1.58;}
+.card{background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 6px rgba(13,27,42,.07);flex-shrink:0;}
+.card.teal-l{background:var(--teal-l);}
+.card.blue-l{background:var(--blue-l);}
+.card.red-l{background:var(--red-l);}
+.card.accent{border-left:3px solid var(--gold);}
+.card.outline{border:1.5px solid var(--border);box-shadow:none;}
+.card.dark{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);}
+.fbox{background:var(--navy);color:var(--gold2);border-radius:8px;padding:7px 14px;text-align:center;flex-shrink:0;}
+.fbox .fl{font-size:9px;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;margin-top:3px;text-transform:uppercase;display:block;}
+.fbox.sm{padding:5px 12px;font-size:12px;}
+.fbox.big{padding:9px 16px;font-size:15px;}
+/* Diagram box — fixed height */
+.dbox{position:relative;height:130px;border-radius:8px;background:#fff;overflow:hidden;flex-shrink:0;}
+.dbox.cream{background:var(--cream);}
+.dbox svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.ml{position:absolute;font-size:11.5px;line-height:1;pointer-events:none;color:var(--text);}
+.ptable{width:100%;border-collapse:collapse;font-size:11.5px;}
+.ptable th{background:var(--navy);color:rgba(255,255,255,.72);padding:7px 11px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;}
+.ptable td{padding:6px 11px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.55;}
+.ptable tr:last-child td{border:none;}
+.ptable tr:nth-child(even) td{background:rgba(13,27,42,.025);}
+.tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.8px;padding:2px 7px;border-radius:3px;text-transform:uppercase;}
+.tag.t{background:var(--teal);color:#fff;}
+.tag.b{background:var(--blue);color:#fff;}
+.tag.g{background:rgba(201,168,76,.18);color:#7a5e20;}
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(13,27,42,.93);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.35);border-radius:40px;padding:8px 16px;z-index:1000;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.btn{background:none;border:none;color:rgba(255,255,255,.65);cursor:pointer;font-size:20px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.btn:hover{background:rgba(201,168,76,.2);color:var(--gold);}
+.btn:disabled{opacity:.3;cursor:default;}
+.s-counter{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);min-width:48px;text-align:center;}
+.s-counter .cur{color:var(--gold);font-size:15px;}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s;}
+.dot.active{background:var(--gold);transform:scale(1.5);}
+#s1{background:var(--navy);align-items:center;justify-content:center;text-align:center;}
+#s1 .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.05)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.05)1px,transparent 1px);background-size:48px 48px;}
+#s1 .glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(26,107,94,.2),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);}
+#s1 .cc{position:relative;z-index:2;padding:28px;}
+#s1 .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+#s1 h1{font-family:'Playfair Display',serif;font-size:50px;color:#fff;line-height:1.08;margin-bottom:8px;}
+#s1 h1 em{color:var(--teal);font-style:normal;}
+#s1 .ref{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);margin-bottom:26px;letter-spacing:2px;}
+#s1 .bar{width:36px;height:2px;background:var(--gold);margin:0 auto 24px;}
+#s1 .meta{display:flex;gap:32px;justify-content:center;}
+#s1 .mi .lb{font-size:8.5px;letter-spacing:2px;color:var(--gold);font-family:'JetBrains Mono',monospace;text-transform:uppercase;display:block;margin-bottom:2px;}
+#s1 .mi .vl{font-size:12.5px;color:rgba(255,255,255,.8);font-weight:600;}
+#s1 .stag{position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.16);}
+#send{background:var(--navy);align-items:center;justify-content:center;flex-direction:column;}
+#send .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04)1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04)1px,transparent 1px);background-size:56px 56px;}
+#send .cc{position:relative;z-index:2;text-align:center;padding:28px 48px;}
+#send .big{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);margin-bottom:7px;}
+#send .sub{font-size:13px;color:rgba(255,255,255,.38);margin-bottom:24px;}
+#send .boxes{display:flex;gap:12px;justify-content:center;margin-bottom:20px;}
+#send .box{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.22);border-radius:9px;padding:12px 16px;font-size:12px;color:rgba(255,255,255,.7);text-align:left;min-width:170px;}
+#send .box strong{color:var(--gold);display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+#send .foot{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,.14);letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="presentation">
+
+<!-- S1 CAPA -->
+<div class="slide active" id="s1">
+  <div class="bgrid"></div><div class="glow"></div>
+  <div class="stag">2FIS073 · AULA 03 · 10.03.2026</div>
+  <div class="cc">
+    <div class="ey">Unidade 1 — Cinemática &nbsp;·&nbsp; Cap. 2 Halliday</div>
+    <h1>Cinemática em<br><em>Uma Dimensão</em></h1>
+    <div class="ref">FÍSICA BÁSICA I &nbsp;·&nbsp; 2FIS073 &nbsp;·&nbsp; 2026.1</div>
+    <div class="bar"></div>
+    <div class="meta">
+      <div class="mi"><span class="lb">Aula</span><span class="vl">03 — 10/03/2026</span></div>
+      <div class="mi"><span class="lb">Referência</span><span class="vl">Halliday Vol. 1, Cap. 2</span></div>
+      <div class="mi"><span class="lb">Professor</span><span class="vl">Prof. Dr. Tiago Dutra Galvão</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 POSIÇÃO E DESLOCAMENTO -->
+<div class="slide" id="s2">
+  <div class="sh"><div class="sh-l"><span class="snum">02</span><span class="stitle">Posição, Deslocamento e Distância Percorrida</span></div><span class="sdiscip">Halliday §2.1–2.2</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Coordenada de Posição $x(t)$</div>
+        <div class="card outline body-text">Adota-se um eixo $x$ com origem $O$ e sentido positivo. A posição $x(t)$ é a coordenada da partícula nesse eixo — pode ser positiva, negativa ou nula.</div>
+        <div class="dbox" style="height:80px;">
+          <svg viewBox="0 0 300 55" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="ax1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker></defs>
+            <line x1="20" y1="30" x2="280" y2="30" stroke="#aaa" stroke-width="1.8" marker-end="url(#ax1)"/>
+            <!-- Origem -->
+            <line x1="150" y1="24" x2="150" y2="36" stroke="#888" stroke-width="2"/>
+            <!-- Partícula A (negativa) -->
+            <circle cx="80" cy="30" r="9" fill="#0d1b2a"/>
+            <text x="77" y="34" font-family="sans-serif" font-size="11" fill="white" font-weight="bold">P</text>
+            <!-- Partícula B (positiva) -->
+            <circle cx="225" cy="30" r="9" fill="#1a6b5e"/>
+            <text x="222" y="34" font-family="sans-serif" font-size="11" fill="white" font-weight="bold">Q</text>
+            <!-- Ticks -->
+            <line x1="80" y1="24" x2="80" y2="36" stroke="#aaa" stroke-width="1"/>
+            <line x1="225" y1="24" x2="225" y2="36" stroke="#aaa" stroke-width="1"/>
+          </svg>
+          <span class="ml" style="top:68%;left:18%;color:#0d1b2a">$x_P = -3{,}0\,\text{m}$</span>
+          <span class="ml" style="top:68%;left:62%;color:var(--teal)">$x_Q = +5{,}0\,\text{m}$</span>
+          <span class="ml" style="top:5%;left:48%;color:#888;font-size:10px">$O$</span>
+          <span class="ml" style="top:5%;left:92%;color:#888;font-size:10px">$x$</span>
+        </div>
+        <div class="card accent body-text">Sinal de $x$: indica o lado em relação à origem. Posição é <em>componente vetorial</em> (pode ser $<0$).</div>
+      </div>
+      <div class="col">
+        <div class="section-label">Deslocamento $\Delta x$</div>
+        <div class="fbox big">
+          $\Delta x \equiv x_f - x_i$
+          <span class="fl">componente vetorial — sinal importa!</span>
+        </div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          $\Delta x > 0$: movimento no sentido $+x$<br>
+          $\Delta x < 0$: movimento no sentido $-x$<br>
+          $\Delta x = 0$: retornou à posição inicial (≠ ficou parada)
+        </div>
+        <div class="card teal-l body-text">
+          <strong>Distância percorrida ≠ $|\Delta x|$</strong><br>
+          Distância = comprimento total do caminho, sempre $\geq 0$.<br>
+          <em>Exemplo:</em> P vai a $x=+5$ m e volta a $x=+2$ m:<br>
+          $\Delta x = 2\,\text{m}$, mas distância percorrida $= 5+3 = 8\,\text{m}$.
+        </div>
+        <div class="card accent body-text">
+          <strong>Rapidez média:</strong> $v_{\text{esc,m}} = \dfrac{\text{distância total}}{\Delta t} \geq 0$. Difere de $|\bar{v}|$ quando há inversão de sentido.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 VELOCIDADE -->
+<div class="slide" id="s3">
+  <div class="sh"><div class="sh-l"><span class="snum">03</span><span class="stitle">Velocidade Média e Velocidade Instantânea</span></div><span class="sdiscip">Halliday §2.2–2.4</span></div>
+  <div class="sb cream">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Velocidade Média</div>
+        <div class="fbox big">$\bar{v} = \dfrac{\Delta x}{\Delta t} = \dfrac{x_f - x_i}{t_f - t_i}$<span class="fl">taxa de variação média — pode ser negativa</span></div>
+        <div class="card outline body-text">Geometricamente: <strong>coeficiente angular da secante</strong> ao gráfico $x(t)$ entre $t_i$ e $t_f$.</div>
+        <div class="dbox cream" style="height:120px;">
+          <svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="gax" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#aaa"/></marker>
+            </defs>
+            <line x1="22" y1="68" x2="280" y2="68" stroke="#aaa" stroke-width="1.3" marker-end="url(#gax)"/>
+            <line x1="22" y1="68" x2="22" y2="8" stroke="#aaa" stroke-width="1.3" marker-end="url(#gax)"/>
+            <!-- Curva x(t) -->
+            <path d="M 35,62 Q 80,58 125,38 Q 165,20 205,26 Q 225,28 245,36" fill="none" stroke="#0d1b2a" stroke-width="2.2"/>
+            <!-- Secante (ouro) -->
+            <line x1="50" y1="60" x2="200" y2="28" stroke="#c9a84c" stroke-width="1.7" stroke-dasharray="6,4"/>
+            <!-- Tangente (verde) -->
+            <line x1="100" y1="50" x2="195" y2="18" stroke="#1a6b5e" stroke-width="1.7"/>
+            <!-- Pontos -->
+            <circle cx="50" cy="60" r="3.5" fill="#c9a84c"/>
+            <circle cx="200" cy="28" r="3.5" fill="#c9a84c"/>
+            <circle cx="148" cy="32" r="3.5" fill="#1a6b5e"/>
+          </svg>
+          <span class="ml" style="top:5%;left:5%;color:#888;font-size:10px">$x$</span>
+          <span class="ml" style="top:82%;left:90%;color:#888;font-size:10px">$t$</span>
+          <span class="ml" style="top:25%;left:52%;color:var(--gold);font-size:10.5px">secante → $\bar{v}$</span>
+          <span class="ml" style="top:8%;left:58%;color:var(--teal);font-size:10.5px">tangente → $v(t)$</span>
+          <span class="ml" style="top:3%;left:10%;color:#0d1b2a;font-size:10px">$x(t)$</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Velocidade Instantânea — Definição Formal via Limite</div>
+        <div class="fbox big">
+          $v(t) \equiv \displaystyle\lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt}$
+          <span class="fl">derivada de $x$ em relação a $t$ — tangente ao gráfico $x(t)$</span>
+        </div>
+        <div class="card teal-l body-text">À medida que $\Delta t \to 0$, a secante se aproxima da <strong>tangente</strong> no ponto. A inclinação da tangente é $v(t)$.</div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          <strong>Relações gráficas fundamentais:</strong><br>
+          Inclinação de $x(t)$ = $v(t)$<br>
+          Área sob $v(t)$ entre $t_1$ e $t_2$ = $\displaystyle\int_{t_1}^{t_2} v\,dt = \Delta x$<br>
+          (justificativa: integral de Riemann)
+        </div>
+        <div class="card accent body-text"><strong>Rapidez instantânea:</strong> $|v(t)| \geq 0$ — sempre não-negativa. Difere da velocidade quando $v < 0$.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 ACELERAÇÃO -->
+<div class="slide" id="s4">
+  <div class="sh"><div class="sh-l"><span class="snum">04</span><span class="stitle">Aceleração — Definição e Interpretação Gráfica</span></div><span class="sdiscip">Halliday §2.5–2.6</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Aceleração Média e Instantânea</div>
+        <div class="fbox">$\bar{a} = \dfrac{\Delta v}{\Delta t} = \dfrac{v_f - v_i}{t_f - t_i}$<span class="fl">aceleração média</span></div>
+        <div class="fbox big" style="margin-top:4px;">
+          $a(t) = \lim_{\Delta t \to 0}\dfrac{\Delta v}{\Delta t} = \dfrac{dv}{dt} = \dfrac{d^2x}{dt^2}$
+          <span class="fl">aceleração instantânea = 2.ª derivada de $x$</span>
+        </div>
+        <div class="card red-l body-text" style="margin-top:4px;">
+          <strong>Desaceleração ≠ $a &lt; 0$!</strong><br>
+          Um objeto desacelera (perde rapidez) quando $\vec{a}$ e $\vec{v}$ têm sentidos <em>opostos</em>, independentemente do sinal de $a$.
+        </div>
+        <div class="card outline body-text">
+          Área sob $a(t)$ entre $t_1$ e $t_2$: $\displaystyle\int_{t_1}^{t_2}a\,dt = \Delta v$
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Gráficos $x(t)$, $v(t)$, $a(t)$ — Caso MRUV</div>
+        <div class="dbox" style="height:175px;">
+          <svg viewBox="0 0 270 115" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="g3ax" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#aaa"/></marker></defs>
+            <!-- x(t) parábola -->
+            <text x="4" y="12" font-size="9" fill="#0d1b2a" font-weight="600" font-family="sans-serif">x(t)</text>
+            <line x1="18" y1="37" x2="235" y2="37" stroke="#ddd" stroke-width="0.7"/>
+            <line x1="18" y1="10" x2="18" y2="38" stroke="#aaa" stroke-width="1.1" marker-end="url(#g3ax)"/>
+            <line x1="16" y1="37" x2="237" y2="37" stroke="#aaa" stroke-width="1.1" marker-end="url(#g3ax)"/>
+            <path d="M 24,34 Q 90,35 140,22 Q 180,11 215,13" fill="none" stroke="#0d1b2a" stroke-width="2"/>
+            <!-- v(t) reta -->
+            <text x="4" y="58" font-size="9" fill="#1a6b5e" font-weight="600" font-family="sans-serif">v(t)</text>
+            <line x1="18" y1="77" x2="235" y2="77" stroke="#ddd" stroke-width="0.7"/>
+            <line x1="18" y1="55" x2="18" y2="78" stroke="#aaa" stroke-width="1.1" marker-end="url(#g3ax)"/>
+            <line x1="16" y1="77" x2="237" y2="77" stroke="#aaa" stroke-width="1.1" marker-end="url(#g3ax)"/>
+            <line x1="24" y1="73" x2="215" y2="58" stroke="#1a6b5e" stroke-width="2"/>
+            <!-- a(t) constante -->
+            <text x="4" y="97" font-size="9" fill="#c9a84c" font-weight="600" font-family="sans-serif">a(t)</text>
+            <line x1="18" y1="113" x2="235" y2="113" stroke="#ddd" stroke-width="0.7"/>
+            <line x1="18" y1="93" x2="18" y2="114" stroke="#aaa" stroke-width="1.1" marker-end="url(#g3ax)"/>
+            <line x1="16" y1="113" x2="237" y2="113" stroke="#aaa" stroke-width="1.1" marker-end="url(#g3ax)"/>
+            <line x1="24" y1="104" x2="215" y2="104" stroke="#c9a84c" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card blue-l body-text" style="font-size:11.5px;line-height:1.65;">
+          Inclinação $x(t)$ = $v(t)$ &nbsp;|&nbsp; Inclinação $v(t)$ = $a(t)$<br>
+          Área sob $v(t)$ = $\Delta x$ &nbsp;|&nbsp; Área sob $a(t)$ = $\Delta v$<br>
+          MRUV: $x(t)$ é parábola; $v(t)$ é reta; $a(t)$ é constante.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 DERIVAÇÃO DAS EQUAÇÕES MRUV -->
+<div class="slide" id="s5">
+  <div class="sh"><div class="sh-l"><span class="snum">05</span><span class="stitle">Derivação das Equações do MRUV por Integração</span></div><span class="sdiscip">Halliday §2.7 — dedução</span></div>
+  <div class="sb navy" style="gap:9px;">
+    <div style="font-size:12px;color:rgba(255,255,255,.6);">
+      Hipótese: $a = \text{cte}$. Condições iniciais: $x(0) = x_0$, $v(0) = v_0$.
+    </div>
+    <div class="two-col" style="flex:1;gap:10px;">
+      <div class="card">
+        <div class="section-label">Equação 1 — integração de $dv/dt = a$</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $\displaystyle\int_{v_0}^{v}\!dv' = \int_0^t\!a\,dt' = a\,t$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$v = v_0 + at$</div>
+      </div>
+      <div class="card">
+        <div class="section-label">Equação 2 — integração de $dx/dt = v$</div>
+        <div style="font-size:12.5px;line-height:1.88;">
+          $\displaystyle\int_{x_0}^{x}\!dx' = \int_0^t\!(v_0+at')\,dt' = v_0t + \tfrac{1}{2}at^2$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$x = x_0 + v_0 t + \tfrac{1}{2}at^2$</div>
+      </div>
+    </div>
+    <div class="two-col" style="flex:1;gap:10px;">
+      <div class="card">
+        <div class="section-label">Equação 3 — eliminando $t$</div>
+        <div style="font-size:12.5px;line-height:1.82;">
+          De Eq.1: $t=(v-v_0)/a$. Substituindo em Eq.2:<br>
+          $x-x_0 = v_0\dfrac{v-v_0}{a}+\tfrac{1}{2}a\!\left(\dfrac{v-v_0}{a}\right)^{\!2}$<br>
+          Simplificando: $2a(x-x_0) = v^2 - v_0^2$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$v^2 = v_0^2 + 2a(x-x_0)$</div>
+      </div>
+      <div class="card">
+        <div class="section-label">Equação 4 — velocidade média linear</div>
+        <div style="font-size:12.5px;line-height:1.82;">
+          Como $v(t)=v_0+at$ é linear em $t$, a velocidade média é a média aritmética:<br>
+          $\bar{v} = \dfrac{v_0+v}{2}$<br>
+          Logo: $x-x_0 = \bar{v}\cdot t$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$x-x_0 = \dfrac{(v_0+v)}{2}\,t$</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 AS 4 EQUAÇÕES — USO PRÁTICO -->
+<div class="slide" id="s6">
+  <div class="sh"><div class="sh-l"><span class="snum">06</span><span class="stitle">As Quatro Equações do MRUV — Estratégia de Uso</span></div><span class="sdiscip">Halliday §2.7</span></div>
+  <div class="sb white" style="padding:10px 22px 8px;">
+    <table class="ptable" style="margin-bottom:9px;">
+      <thead><tr><th>#</th><th>Equação</th><th>Variável ausente</th><th>Quando usar</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>$v = v_0 + at$</td><td>$x - x_0$</td><td>Posição não necessária</td></tr>
+        <tr><td><strong>2</strong></td><td>$x - x_0 = v_0 t + \frac{1}{2}at^2$</td><td>$v$</td><td>Velocidade final não requerida</td></tr>
+        <tr><td><strong>3</strong></td><td>$v^2 = v_0^2 + 2a(x-x_0)$</td><td>$t$</td><td>Tempo não necessário</td></tr>
+        <tr><td><strong>4</strong></td><td>$x - x_0 = \frac{(v_0+v)}{2}\,t$</td><td>$a$</td><td>Aceleração não conhecida/requerida</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="card teal-l body-text" style="line-height:1.7;">
+        <strong>Estratégia geral:</strong><br>
+        1. Listar variáveis conhecidas: $x_0$, $x$, $v_0$, $v$, $a$, $t$<br>
+        2. Identificar variável desejada<br>
+        3. Escolher a equação que não requer a variável ausente<br>
+        4. Verificar com equação alternativa quando possível
+      </div>
+      <div class="card accent body-text">
+        <strong>MRU como caso especial ($a = 0$):</strong><br>
+        As quatro equações reduzem-se a:<br>
+        $v = v_0 = \text{cte}$ &nbsp;&nbsp; e &nbsp;&nbsp; $x - x_0 = v_0\,t$<br>
+        Gráfico $x(t)$ é uma reta; $a(t) = 0$.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 EXEMPLO MRUV -->
+<div class="slide" id="s7">
+  <div class="sh"><div class="sh-l"><span class="snum">07</span><span class="stitle">Exemplo Resolvido — Frenagem de Automóvel</span></div><span class="sdiscip">Halliday §2.7</span></div>
+  <div class="sb cream" style="gap:9px;">
+    <div class="card outline" style="padding:9px 16px;border-left:3px solid var(--gold);">
+      <div style="font-size:9px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px">Enunciado</div>
+      <div class="body-text">Automóvel trafega a $v_0=30{,}0\,\text{m/s}$ e freia com desaceleração de módulo $|a|=5{,}00\,\text{m/s}^2$.
+        <strong>(a)</strong> Velocidade após $t=3{,}00\,\text{s}$? &nbsp;
+        <strong>(b)</strong> Distância até parar? &nbsp;
+        <strong>(c)</strong> Instante em que para?
+      </div>
+    </div>
+    <div class="three-col">
+      <div class="card">
+        <div class="section-label">(a) $v$ após $3{,}00\,\text{s}$</div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          Sentido do movimento = $+x$<br>
+          $\Rightarrow a = -5{,}00\,\text{m/s}^2$<br>
+          Eq. 1: $v = v_0 + at$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$v = 30{,}0 + (-5{,}00)(3{,}00)$<br>$v = 15{,}0\,\text{m/s}$</div>
+      </div>
+      <div class="card">
+        <div class="section-label">(b) Distância ($v_f=0$, sem $t$)</div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          Eq. 3 (sem $t$):<br>
+          $0 = v_0^2 + 2a\Delta x$<br>
+          $0 = 900 - 10{,}0\,\Delta x$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$\Delta x = 90{,}0\,\text{m}$</div>
+      </div>
+      <div class="card">
+        <div class="section-label">(c) Tempo até parar ($v_f=0$)</div>
+        <div style="font-size:12.5px;line-height:1.85;">
+          Eq. 1: $0 = 30{,}0 + (-5{,}00)\,t$
+        </div>
+        <div class="fbox sm" style="margin-top:6px;">$t = 6{,}00\,\text{s}$</div>
+        <div class="card teal-l" style="margin-top:6px;padding:7px 10px;font-size:11.5px;">
+          Verificação (Eq.4):<br>$\Delta x = \frac{30+0}{2}\times6 = 90\,\text{m}$ ✅
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 QUEDA LIVRE -->
+<div class="slide" id="s8">
+  <div class="sh"><div class="sh-l"><span class="snum">08</span><span class="stitle">Queda Livre — Aceleração Gravitacional</span></div><span class="sdiscip">Halliday §2.9</span></div>
+  <div class="sb white">
+    <div class="two-col">
+      <div class="col">
+        <div class="section-label">Definição e Equações</div>
+        <div class="card teal-l body-text">
+          <strong>Queda livre:</strong> movimento no vácuo sob ação exclusiva da gravidade. Galileu: aceleração independe da massa.
+        </div>
+        <div class="fbox">$g = 9{,}80\,\text{m/s}^2$ &nbsp; (valor local — varia com latitude e altitude)<span class="fl">próximo à superfície terrestre</span></div>
+        <div class="card outline body-text" style="line-height:1.72;">
+          Eixo $y$ positivo <strong>para cima</strong>: $a_y = -g$<br>
+          $v_y = v_{y0} - g\,t$<br>
+          $y - y_0 = v_{y0}\,t - \tfrac{1}{2}g\,t^2$<br>
+          $v_y^2 = v_{y0}^2 - 2g(y-y_0)$
+        </div>
+        <div class="card accent body-text">
+          <strong>Simetria:</strong> tempo de subida = tempo de descida (quando $y_f = y_0$). Velocidade no retorno à origem: $|v_y| = v_{y0}$.
+        </div>
+      </div>
+      <div class="col">
+        <div class="section-label">Exemplo — Lançamento Vertical</div>
+        <div class="card outline body-text" style="margin-bottom:4px;">Bola lançada para cima com $v_0 = 20{,}0\,\text{m/s}$. Altura máxima e tempo de voo total?</div>
+        <div class="dbox" style="height:115px;">
+          <svg viewBox="0 0 240 78" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="vup" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1a6b5e"/></marker>
+              <marker id="vdw" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#8b2012"/></marker>
+              <marker id="yax" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker>
+            </defs>
+            <!-- Solo -->
+            <line x1="30" y1="72" x2="210" y2="72" stroke="#888" stroke-width="2"/>
+            <!-- Eixo y -->
+            <line x1="120" y1="70" x2="120" y2="8" stroke="#aaa" stroke-width="1.2" marker-end="url(#yax)"/>
+            <!-- v0 subindo -->
+            <line x1="75" y1="66" x2="75" y2="30" stroke="#1a6b5e" stroke-width="2.2" marker-end="url(#vup)"/>
+            <!-- g para baixo -->
+            <line x1="165" y1="28" x2="165" y2="52" stroke="#8b2012" stroke-width="2" marker-end="url(#vdw)"/>
+            <!-- Ponto máximo -->
+            <circle cx="120" cy="12" r="5" fill="#c9a84c"/>
+            <line x1="110" y1="12" x2="200" y2="12" stroke="#c9a84c" stroke-width="1.2" stroke-dasharray="3,3"/>
+          </svg>
+          <span class="ml" style="top:3%;left:50%;color:#888;font-size:10px">$+y$</span>
+          <span class="ml" style="top:35%;left:20%;color:var(--teal)">$v_0\!\uparrow$</span>
+          <span class="ml" style="top:25%;left:70%;color:var(--red)">$g\!\downarrow$</span>
+          <span class="ml" style="top:8%;left:75%;color:var(--gold)">$y_{max}$</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div class="fbox sm">$y_{max} = \dfrac{v_0^2}{2g} = \dfrac{400}{19{,}6} \approx 20{,}4\,\text{m}$</div>
+          <div class="fbox sm">$T = \dfrac{2v_0}{g} = \dfrac{40{,}0}{9{,}80} \approx 4{,}08\,\text{s}$</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9 INTERPRETAÇÃO GRÁFICA -->
+<div class="slide" id="s9">
+  <div class="sh"><div class="sh-l"><span class="snum">09</span><span class="stitle">Interpretação de Gráficos Cinemáticos</span></div><span class="sdiscip">Halliday §2.3–2.6</span></div>
+  <div class="sb cream" style="padding:10px 22px;">
+    <table class="ptable" style="margin-bottom:9px;">
+      <thead><tr><th>Gráfico</th><th>Inclinação (tangente)</th><th>Área sob a curva</th><th>Caso MRUV ($a=\text{cte}$)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>$x(t)$</strong></td><td>Velocidade $v(t)$</td><td>—</td><td>Parábola $x\propto t^2$</td></tr>
+        <tr><td><strong>$v(t)$</strong></td><td>Aceleração $a(t)$</td><td>$\Delta x = \int v\,dt$</td><td>Reta inclinação $= a$</td></tr>
+        <tr><td><strong>$a(t)$</strong></td><td>Taxa de variação de $a$</td><td>$\Delta v = \int a\,dt$</td><td>Linha horizontal</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;">
+      <div class="card" style="border-top:3px solid #0d1b2a;">
+        <div class="section-label" style="color:#0d1b2a;">Lendo $x(t)$</div>
+        <div class="small" style="line-height:1.75;">
+          ✦ Reta → MRU<br>
+          ✦ Côncava p/ cima → $a>0$<br>
+          ✦ Côncava p/ baixo → $a<0$<br>
+          ✦ Inclinação negativa → $v<0$<br>
+          ✦ Mínimo/máximo local → $v=0$
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--teal);">
+        <div class="section-label" style="color:var(--teal);">Lendo $v(t)$</div>
+        <div class="small" style="line-height:1.75;">
+          ✦ Horizontal → $a=0$ (MRU)<br>
+          ✦ Reta inclinada → MRUV<br>
+          ✦ Cruza zero → inversão<br>
+          ✦ Área positiva → $\Delta x>0$<br>
+          ✦ Área negativa → $\Delta x<0$
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold);">
+        <div class="section-label" style="color:#7a5e20;">Lendo $a(t)$</div>
+        <div class="small" style="line-height:1.75;">
+          ✦ Horizontal → MRUV<br>
+          ✦ Zero → MRU<br>
+          ✦ $-g$ constante → queda livre<br>
+          ✦ Área = $\Delta v$<br>
+          ✦ Descontinuidade → impulso
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S10 RESUMO -->
+<div class="slide" id="s10">
+  <div class="sh"><div class="sh-l"><span class="snum">10</span><span class="stitle">Quadro Resumo — Cinemática 1D</span></div><span class="sdiscip">2FIS073 · Aula 03</span></div>
+  <div class="sb white" style="padding:10px 22px;">
+    <table class="ptable" style="margin-bottom:9px;">
+      <thead><tr><th>Grandeza</th><th>Definição formal</th><th>Interpretação geométrica</th><th>Unidade SI</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Deslocamento</strong></td><td>$\Delta x = x_f - x_i$</td><td>—</td><td>m</td></tr>
+        <tr><td><strong>Vel. média</strong></td><td>$\bar{v} = \Delta x/\Delta t$</td><td>Secante em $x(t)$</td><td>m/s</td></tr>
+        <tr><td><strong>Vel. inst.</strong></td><td>$v = dx/dt = \lim_{\Delta t\to0}\Delta x/\Delta t$</td><td>Tangente em $x(t)$</td><td>m/s</td></tr>
+        <tr><td><strong>Acel. inst.</strong></td><td>$a = dv/dt = d^2x/dt^2$</td><td>Tangente em $v(t)$</td><td>m/s²</td></tr>
+        <tr><td><strong>Queda livre</strong></td><td>$a_y = -g = -9{,}80\,\text{m/s}^2$</td><td>Reta horizontal em $a(t)$</td><td>m/s²</td></tr>
+      </tbody>
+    </table>
+    <div class="card accent" style="padding:9px 16px;font-size:12.5px;line-height:1.65;">
+      📖 <strong>Leitura:</strong> Halliday Vol. 1, Cap. 2, §2.1–2.9 &nbsp;|&nbsp;
+      📝 <strong>Exercícios:</strong> Cap. 2 — problemas 5, 9, 15, 23, 31, 41, 55
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="slide" id="send">
+  <div class="bgrid"></div>
+  <div class="cc">
+    <div class="big">Dúvidas?</div>
+    <div class="sub">A cinemática é o vocabulário da mecânica — domine as definições formais e as derivações.</div>
+    <div class="boxes">
+      <div class="box"><strong>Próxima Aula</strong>12/03/2026 — Aula 04<br>Cinemática 2D + Projéteis<br>(Halliday, Cap. 4)</div>
+      <div class="box"><strong>Exercícios</strong>Halliday Cap. 2:<br>5, 9, 15, 23, 31, 41, 55</div>
+      <div class="box"><strong>Leitura</strong>Halliday Vol.1<br>Cap. 2, §2.1–2.9</div>
+    </div>
+    <div class="foot">2FIS073 · AULA 03 · CINEMÁTICA 1D · PROF. DR. TIAGO DUTRA GALVÃO · UEL · 10.03.2026</div>
+  </div>
+</div>
+
+</div>
+<div class="controls">
+  <button class="btn" id="bp" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <div class="s-counter"><span class="cur" id="cn">1</span><span style="color:rgba(255,255,255,.25);font-size:11px;">/</span><span id="tn"></span></div>
+  <button class="btn" id="bn" onclick="go(1)">→</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide'),dc=document.getElementById('dots');
+let cur=0;const tot=slides.length;
+document.getElementById('tn').textContent=tot;
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dc.appendChild(d);}
+function goTo(i){slides[cur].classList.remove('active');dc.children[cur].classList.remove('active');
+cur=Math.max(0,Math.min(tot-1,i));slides[cur].classList.add('active');dc.children[cur].classList.add('active');
+document.getElementById('cn').textContent=cur+1;
+document.getElementById('bp').disabled=cur===0;document.getElementById('bn').disabled=cur===tot-1;}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1);}});
+goTo(0);
+</script>
+</body>
+</html>
